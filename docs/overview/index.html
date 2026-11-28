@@ -135,12 +135,25 @@ section[role="tabpanel"]{min-width:0}
       <p>10号A は「けっこう良い」(土台に手の左側を置いて握れる・太さちょうどいい)。直す所は1つ: <b>薬指がいちばん下のボタンに当たる</b>。そこで変える数値はボタンの高さだけにした。3つとも同じだけ上げて、間隔(13.5mm)は変えない。</p>
       <ul>
         <li>上げる量 8mm の根拠: 指の幅は約16〜18mm。その半分ほど上げると、薬指の上の縁がいちばん下のボタンの下の縁から外れる。まだ当たるなら次は +12mm、上すぎたら +5mm を試す</li>
-        <li>ついでの修正(握り心地は変わらない): 10号A の前面の上にあった細い割れ目は、スティックの目印の穴(深さ 20mm)が前面に突き抜けたもの。深さを 15mm にして直した。上げたボタンもここと重ならない</li>
+        <li>ついでの修正(握り心地は変わらない): 10号A の前面の上の割れ目と、いちばん上のくぼみの奥の穴は、スティックの目印の穴(深さ 20mm)が突き抜けたもの。目印なので深さを 10mm にした(くぼみとの間の壁は 3mm 以上)</li>
+        <li><b>11号で確かめるのは「指が求める高さ」だけ。</b>部品が入るかは別の問題として下に書いた</li>
         <li>印刷するもの: <span class="mono">hardware/stl/proto_v11_btnup8_29deg.stl</span>。設定は 10号A と同じ(下の表。保存した設定を選ぶだけ)。約45g・約3時間</li>
         <li>見てほしい所: 薬指がボタンに当たらないか、人差し指と中指がボタンに自然に乗るか</li>
         <li>B(下が細い版)は、10号A の太さが「ちょうどいい」なので刷らなくてよい</li>
       </ul>
       <figure style="max-width:760px"><img src="img/v11_cmp.jpg" alt="10号Aと11号を前から斜めに見た図。11号は前面の3つのくぼみが少し上にあり、上のくぼみの上の細い割れ目がない" width="1040" height="600" loading="lazy"><figcaption>左 10号A(くぼみの上に割れ目が見える)、右 11号</figcaption></figure>
+      <div class="tablebox" style="margin:10px 0"><table>
+        <thead><tr><th colspan="4">前面の上のボタンとスティックの部品は、中で同じ場所を取り合う(部品の大きさは見積もり。届いたら測り直す)</th></tr>
+        <tr><th>スティックの部品の深さ(天面から)</th><th>前面スイッチの深さ(前面から)</th><th>今の高さ</th><th>8mm 上げる</th></tr></thead>
+        <tbody>
+          <tr><td>15mm</td><td>5mm(薄いスイッチ)</td><td class="ok">入る</td><td class="ok">入る</td></tr>
+          <tr><td>15mm</td><td>7mm</td><td class="ok">入る</td><td class="ok">入る</td></tr>
+          <tr><td>15mm</td><td>9mm(6mm タクト+基板+足)</td><td class="ok">入る</td><td class="ng">ぶつかる(4mm 上げでもぶつかる)</td></tr>
+          <tr><td>18mm</td><td>5mm</td><td class="ok">入る</td><td class="ok">入る</td></tr>
+          <tr><td>18mm</td><td>7〜9mm</td><td class="ng">ぶつかる</td><td class="ng">ぶつかる</td></tr>
+        </tbody>
+      </table></div>
+      <p class="who">スティックの部品は 20mm 角の箱、前面のスイッチは 12mm 角の箱として計算。上げるほどスティックに近づく。決め方: 11号で指に合う高さを決める → 部品が届いたら実物の深さを測る → 入らなければ、上のボタンだけ薄いスイッチにする、か、上げる量を減らす</p>
       <div class="tablebox" style="margin:10px 0"><table>
         <thead><tr><th>設定(Bambu Studio・PETG)</th><th>値</th><th>理由</th></tr></thead>
         <tbody>
