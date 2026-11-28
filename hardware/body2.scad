@@ -211,7 +211,10 @@ esc_pos = [21.6, -4.0];
 // 前面の3つのボタンの高さ。筒の作り方では、試しの筒を握った写真(IMG_1189)の指先の位置に合わせる:
 // 切り口の前側から 人差し指 約33mm 下、中指 約60mm 下。上のボタン = 人差し指、下 = 中指、真ん中はその間
 tube_front_top_z = head_tilt == 35 ? tube_front_top_z_35 : tube_front_top_z_29;
-side_button_z = grip_style == "tube" ? [tube_front_top_z - 60, tube_front_top_z - 46.5, tube_front_top_z - 33] : [57, 72.6, 88.2];
+// 試作10号A(2026-11-28): 薬指がいちばん下のボタンに当たる → 3つとも同じだけ上げる(間隔はそのまま)。
+// 上げる量は指の幅(約16〜18mm)の半分ほど。薬指の上の縁がボタンの下の縁から外れる量
+side_button_raise = 8;
+side_button_z = grip_style == "tube" ? [for (d = [60, 46.5, 33]) tube_front_top_z - d + side_button_raise] : [57, 72.6, 88.2];
 side_button_y = 5;   // 試作7号で 8 → 5。既製品の正面写真ではボタンがもう少し指側にある(見積もり)
 // 筒の作り方では、前面のボタンは筒の前の面に、面の傾きに合わせて置く(筒を握った人差し指・中指の先)
 tube_front_x = head_tilt == 35 ? tube_front_x_35 : tube_front_x_29;
