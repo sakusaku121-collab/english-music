@@ -1,0 +1,346 @@
+<title>書斎リメイク採寸</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 方眼紙の上の間取り図: 図が主役、測る項目はその番号と1対1 */
+:root{
+  --bg:#f6f7f5; --paper:#ffffff; --fg:#1e2423; --muted:#5d6865; --line:#c9d0cd;
+  --wall:#2b3533; --accent:#d2552f; --accent2:#2f7d8c; --grid:#e8ecea;
+  --sans:"Zen Kaku Gothic New",system-ui,"Hiragino Sans","Yu Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151a19; --paper:#1d2423; --fg:#e7ecea; --muted:#9aa6a2; --line:#3a4542;
+  --wall:#dfe6e3; --accent:#ff8a5c; --accent2:#6cc3d3; --grid:#252d2b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151a19; --paper:#1d2423; --fg:#e7ecea; --muted:#9aa6a2; --line:#3a4542;
+  --wall:#dfe6e3; --accent:#ff8a5c; --accent2:#6cc3d3; --grid:#252d2b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:22px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+h2{font-size:1.1rem;margin:0 0 8px;text-wrap:balance}
+p{margin:0;max-width:65ch}
+.lead{color:var(--muted)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.figs{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+@media (max-width:640px){.figs{grid-template-columns:1fr}}
+.figs > *{min-width:0}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--sans);fill:var(--fg)}
+.cap{font-size:.85rem;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:400;letter-spacing:.04em}
+td.k{font-family:var(--mono);color:var(--accent);font-weight:500;white-space:nowrap}
+.tbl{overflow-x:auto}
+input{font:inherit;font-family:var(--mono);width:7.5em;max-width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+input.wide{width:14em}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--accent2);background:var(--accent2);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent2)}
+textarea{width:100%;min-height:8em;font-family:var(--mono);font-size:.85rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;box-sizing:border-box}
+.note{font-size:.9rem;color:var(--muted)}
+.tip{border-left:3px solid var(--accent2);padding-left:10px}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:6px">
+    <h1>書斎リメイク採寸</h1>
+    <p class="lead">今のデスクをどけて、L字の 1.5畳 を作り直すための寸法です。図の記号の所を測って、下の表に入れてください。最後に「まとめてコピー」を押して、チャットに貼れば届きます。</p>
+  </header>
+
+  <section class="sheet" style="display:grid;gap:12px">
+    <h2>やりたいこと(仮の案)</h2>
+    <p>今の机は高さ 115cm より上が空いている。角に 2×4 の柱を立てて床と天井で突っ張り、高さごとに役割を分けて、上の空間まで収納にする。床の別の棚をなくして、足もとと机の上を広くする。</p>
+    <div class="figs">
+      <div>
+        <svg viewBox="0 0 420 380" role="img" aria-label="正面から見た案。床から天井まで、高さごとに PC台、机、壁のボード、上の棚">
+          <rect x="0" y="0" width="420" height="380" fill="url(#g)"/>
+          <path d="M20 20 H400 M20 350 H400" stroke="var(--wall)" stroke-width="4"/>
+          <!-- 柱 -->
+          <rect x="70" y="20" width="12" height="330" fill="var(--accent)" opacity=".85"/>
+          <rect x="338" y="20" width="12" height="330" fill="var(--accent)" opacity=".85"/>
+          <!-- 上の棚 -->
+          <rect x="82" y="60" width="256" height="7" fill="var(--wall)"/>
+          <rect x="82" y="105" width="256" height="7" fill="var(--wall)"/>
+          <!-- 壁のボード -->
+          <rect x="100" y="130" width="220" height="70" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- 机 -->
+          <rect x="82" y="232" width="256" height="9" fill="var(--wall)"/>
+          <!-- PC -->
+          <rect x="270" y="270" width="50" height="80" rx="4" fill="none" stroke="var(--wall)" stroke-width="2"/>
+          <g font-size="13">
+            <text x="210" y="50" text-anchor="middle" style="fill:var(--muted)">上の棚: 軽い物・たまに使う物</text>
+            <text x="210" y="98" text-anchor="middle" style="fill:var(--muted)">(約 180cm より上)</text>
+            <text x="210" y="170" text-anchor="middle" style="fill:var(--accent2)">壁のボード: フック・小物入れ</text>
+            <text x="210" y="188" text-anchor="middle" style="fill:var(--accent2)">(3Dプリントの出番)</text>
+            <text x="210" y="226" text-anchor="middle" style="fill:var(--fg)">机の天板(約 70cm)</text>
+            <text x="190" y="315" text-anchor="middle" style="fill:var(--muted)">足もと: 広く空ける</text>
+            <text x="295" y="315" text-anchor="middle" style="fill:var(--fg)">PC</text>
+            <text x="64" y="190" text-anchor="end" style="fill:var(--accent)">柱</text>
+          </g>
+        </svg>
+        <p class="cap">正面から見た仮の案。高さは目安で、寸法が分かってから決める。</p>
+      </div>
+      <div style="display:grid;gap:8px;align-content:start">
+        <p><b>木と金具で作る(重さを支える所)</b><br>柱(2×4+上下の突っ張り金具)、机の天板、棚板、それを留める金属の棚受け。</p>
+        <p><b>3Dプリントで作る(軽い物)</b><br>壁のボード(openGrid のタイル)、フック、ヘッドホン掛け、ケーブルの留め具、棚の仕切り。</p>
+        <p><b>重い物は下</b><br>ゲーミングPC(10〜15kg)は床か低い台に置く。地震で突っ張りが緩んでも落ちてこないように、上の棚には軽い物だけ。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" style="display:grid;gap:8px">
+    <h2>図面から分かったこと</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>図面の書き込み</th><th>意味</th><th>案への影響</th></tr></thead>
+      <tbody>
+        <tr><td class="k">CH=2,380</td><td>天井の高さ 238cm</td><td>柱を切る長さはこの値から出す(実測で確認)</td></tr>
+        <tr><td class="k">棚柱下端H=0</td><td>壁に棚柱(棚受けを差すレール)が床から付いている、という書き込み。<b>実物は見たことがない(本人)ので、ない前提で考える</b></td><td>自分で棚柱を付けるなら、お風呂側の壁の下地にネジで留める。以下は図面を読んだ時のメモ: 2×4 の柱を立てなくても、棚柱に棚受けを差せば棚も机の天板も付けられる。壁に固定なので、突っ張りより地震に強い</td></tr>
+        <tr><td class="k">床暖房1-A</td><td>この部屋の床に床暖房が入っている</td><td>床を全部上げる案は不向き。床を板でふさぐと暖まらず、熱もこもる。床下収納は、床から離した棚や脚付きの箱で作る</td></tr>
+        <tr><td class="k">YK2030NR +1125</td><td>外側の壁の小さな窓。下の端が床から約 112cm(読み取り)</td><td>窓の前には高い棚を置かない</td></tr>
+        <tr><td class="k">コンセント</td><td>部屋の中に2か所(本人確認)。1つは長い壁(浴室側)の外壁寄りの角。もう1つは左上の、車庫側の壁(本人確認)。高さの書き込みなし(ふつうは床から約 25cm)</td><td>PC・モニター・充電器はここから分ける。PC の置き場はこの角の近くが楽。ふさがないようにする</td></tr>
+        <tr><td class="k">C1 ×2</td><td>天井のダウンライト 2つ(外壁寄り)</td><td>天井近くの棚は、明かりの真下を避けるか、天井との間を空ける</td></tr>
+        <tr><td class="k">G33・内</td><td>ドアは左の出っ張りの端で、部屋の内側へ開く。スイッチはドアの横</td><td>ドアが開く範囲とスイッチの前は空けておく</td></tr>
+        <tr><td class="k">アクセント面</td><td>1面だけ色や柄の違う壁紙</td><td>棚柱がこの壁なら、見せる収納の面にできる</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">部屋の大きさは、図面の縮尺から読むと、およそ 1.2〜1.3m × 1.7m に、0.8〜0.9m 角の出っ張りが付いた L字(スクリーンショットからの読み取りなので、実測で確かめる)。</p>
+  </section>
+
+  <section class="sheet" style="display:grid;gap:10px">
+    <h2>図面から出した寸法</h2>
+    <p><b>図面の寸法で確かめた(壁の中心から中心):</b> 全体の幅 2,275mm、上の部分の幅 1,365mm、奥行き 1,820mm。下の図は、そこから壁の厚みを引いた内側の寸法。</p>
+    <p>図面は 91cm のマス目(尺モジュール)で描かれていて、壁はその線の上に立っている。そこから壁の厚みを引いて、部屋の内側の寸法を出した。今の机(幅 120cm)が上の部分にぴったり入っているのとも合う。</p>
+    <svg viewBox="0 0 440 340" role="img" aria-label="部屋を上から見た図。上の部分は幅122cm、全体の奥行き167cm、下の帯は奥行き78cm、全体の幅213cm">
+      <rect x="0" y="0" width="440" height="340" fill="url(#g)"/>
+      <!-- 部屋(1mm = 0.16px, 原点 50,40) -->
+      <path d="M195.6 40 H390.8 V308 H50 V183.2 H195.6 Z" fill="var(--paper)" stroke="var(--wall)" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="50" y="40" width="145.6" height="143.2" fill="var(--grid)" stroke="none"/>
+      <text x="122" y="108" font-size="11" text-anchor="middle" style="fill:var(--muted)">玄関ホール(2)</text>
+      <text x="122" y="124" font-size="11" text-anchor="middle" style="fill:var(--muted)">の物入れ</text>
+      <!-- ドア -->
+      <path d="M50 302 V190" stroke="var(--paper)" stroke-width="7"/>
+      <path d="M50 302 L162 302" stroke="var(--muted)" stroke-width="2"/>
+      <path d="M162 302 A112 112 0 0 0 50 190" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text x="58" y="225" font-size="11" style="fill:var(--muted)">ドア</text>
+      <text x="58" y="239" font-size="10" style="fill:var(--muted)">(向き要確認)</text>
+      <!-- スイッチ -->
+      <rect x="96" y="186" width="8" height="8" fill="var(--wall)"/>
+      <text x="108" y="200" font-size="10" style="fill:var(--fg)">スイッチ</text>
+      <!-- 窓 -->
+      <rect x="282" y="36" width="40" height="8" fill="var(--accent2)"/>
+      <text x="302" y="30" font-size="10" text-anchor="middle" style="fill:var(--accent2)">窓 下端 112cm</text>
+      <!-- 照明 -->
+      <circle cx="309" cy="117" r="7" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+      <circle cx="309" cy="230" r="7" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+      <text x="320" y="121" font-size="10" style="fill:var(--accent2)">照明</text>
+      <text x="320" y="234" font-size="10" style="fill:var(--accent2)">照明</text>
+      <!-- コンセント -->
+      <circle cx="370" cy="302" r="6" fill="var(--accent)"/>
+      <text x="368" y="294" font-size="10" text-anchor="end" style="fill:var(--accent)">コンセント</text>
+      <circle cx="212" cy="46" r="6" fill="var(--accent)"/>
+      <text x="222" y="62" font-size="10" style="fill:var(--accent)">コンセント(車庫側の壁)</text>
+      <!-- 棚柱 -->
+      <path d="M200 304 H350" stroke="var(--fg)" stroke-width="3" stroke-dasharray="2 6"/>
+      <text x="275" y="296" font-size="10" text-anchor="middle" style="fill:var(--fg)">棚柱?(要確認)</text>
+      <!-- 寸法 -->
+      <g stroke="var(--accent)" stroke-width="1.2">
+        <path d="M195.6 22 H390.8 M195.6 17 V27 M390.8 17 V27"/>
+        <path d="M408 40 V308 M403 40 H413 M403 308 H413"/>
+        <path d="M50 326 H390.8 M50 321 V331 M390.8 321 V331"/>
+        <path d="M34 183.2 V308 M29 183.2 H39 M29 308 H39"/>
+      </g>
+      <g font-size="13" font-weight="700" style="fill:var(--accent)">
+        <text x="293" y="16" text-anchor="middle">約 122</text>
+        <text x="414" y="178">約</text><text x="414" y="194">167</text>
+        <text x="220" y="340" text-anchor="middle">約 213</text>
+        <text x="8" y="250">約78</text>
+      </g>
+    </svg>
+    <p class="cap">単位 cm。図面のスクリーンショットから出した見込みなので、数 cm ずれることがある。ドアの開く向きと棚柱の場所は要確認。別の図面(縮尺の入った全体図)で測り直しても、上の部分の幅は約 121cm、奥行きは約 165cm、下の帯は約 75〜78cm でほぼ同じ。ドアが開く範囲(点線)は、物を置けない。</p>
+    <p class="tip">壁の厚みの分だけ数 cm ずれるので、棚板や天板を切る前にだけ、メジャーでその辺を測る。今はこの寸法で配置を考えてよい。</p>
+  </section>
+
+  <section class="sheet" style="display:grid;gap:12px">
+    <h2>配置の案(たたき台)</h2>
+    <p>床は今と同じく広く使い、高さで収納を増やす。重い PC は床、プリンターは低い段、上の段には軽い物だけ。机の幅は今と同じ 120cm(上の部分の幅 122cm にちょうど入る)。</p>
+    <div class="figs" style="grid-template-columns:1fr 1fr">
+      <div>
+        <svg viewBox="0 0 440 330" role="img" aria-label="案1。机は車庫側の壁、背中側のお風呂側の壁に奥行き30から35cmの棚">
+          <rect x="0" y="0" width="440" height="330" fill="url(#g)"/>
+          <path d="M195.6 40 H390.8 V305.6 H50 V182.4 H195.6 Z" fill="var(--paper)" stroke="var(--wall)" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="50" y="40" width="145.6" height="142.4" fill="var(--grid)"/>
+          <rect x="282" y="36" width="40" height="8" fill="var(--accent2)"/>
+          <path d="M50 305.6 V193.6" stroke="var(--paper)" stroke-width="7"/>
+          <path d="M162 305.6 A112 112 0 0 0 50 193.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <rect x="197.2" y="41" width="192" height="96" fill="none" stroke="var(--wall)" stroke-width="2"/>
+          <rect x="250" y="52" width="91" height="6" fill="var(--wall)"/>
+          <rect x="200" y="48" width="35" height="70" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="217" y="88" font-size="10" text-anchor="middle" style="fill:var(--accent)">PC</text>
+          <text x="300" y="100" font-size="12" text-anchor="middle">机 120×60</text>
+          <text x="295" y="72" font-size="9" text-anchor="middle" style="fill:var(--muted)">モニター(アーム)</text>
+          <circle cx="293" cy="190" r="34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <text x="293" y="194" font-size="10" text-anchor="middle" style="fill:var(--muted)">椅子</text>
+          <rect x="170" y="257" width="219" height="47" fill="var(--grid)" stroke="var(--accent2)" stroke-width="2"/>
+          <text x="250" y="280" font-size="10" text-anchor="middle" style="fill:var(--accent2)">背中側の棚 奥行30</text>
+          <text x="250" y="294" font-size="9" text-anchor="middle" style="fill:var(--accent2)">床から天井(柱で組む)</text>
+          <rect x="334" y="259" width="54" height="44" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="361" y="285" font-size="9" text-anchor="middle" style="fill:var(--accent)">A1 mini</text>
+          <g fill="var(--accent)"><rect x="168" y="298" width="6" height="7"/><rect x="384" y="298" width="6" height="7"/><rect x="197" y="41" width="6" height="7"/><rect x="384" y="41" width="6" height="7"/></g>
+          <circle cx="212" cy="46" r="4" fill="var(--accent)"/><circle cx="378" cy="300" r="4" fill="var(--accent)"/>
+          <text x="50" y="322" font-size="11" style="fill:var(--fg)">案1: 机は車庫側、棚は背中側</text>
+        </svg>
+      </div>
+      <div>
+        <svg viewBox="0 0 440 330" role="img" aria-label="案2。机はお風呂側の壁、車庫側の壁に奥行き30cmの背の高い棚、窓の所は空ける">
+          <rect x="0" y="0" width="440" height="330" fill="url(#g)"/>
+          <path d="M195.6 40 H390.8 V305.6 H50 V182.4 H195.6 Z" fill="var(--paper)" stroke="var(--wall)" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="50" y="40" width="145.6" height="142.4" fill="var(--grid)"/>
+          <rect x="282" y="36" width="40" height="8" fill="var(--accent2)"/>
+          <path d="M50 305.6 V193.6" stroke="var(--paper)" stroke-width="7"/>
+          <path d="M162 305.6 A112 112 0 0 0 50 193.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <rect x="197.2" y="41" width="192" height="48" fill="var(--grid)" stroke="var(--accent2)" stroke-width="2"/>
+          <rect x="280" y="42" width="44" height="46" fill="var(--paper)" stroke="var(--accent2)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="302" y="68" font-size="9" text-anchor="middle" style="fill:var(--accent2)">窓は空ける</text>
+          <text x="238" y="62" font-size="10" text-anchor="middle" style="fill:var(--accent2)">棚 奥行30</text>
+          <rect x="199" y="43" width="54" height="44" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="226" y="80" font-size="9" text-anchor="middle" style="fill:var(--accent)">A1 mini</text>
+          <rect x="197.2" y="209" width="192" height="96" fill="none" stroke="var(--wall)" stroke-width="2"/>
+          <rect x="250" y="288" width="91" height="6" fill="var(--wall)"/>
+          <rect x="350" y="225" width="35" height="70" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="367" y="264" font-size="10" text-anchor="middle" style="fill:var(--accent)">PC</text>
+          <text x="290" y="250" font-size="12" text-anchor="middle">机 120×60</text>
+          <circle cx="293" cy="150" r="34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <text x="293" y="154" font-size="10" text-anchor="middle" style="fill:var(--muted)">椅子</text>
+          <g fill="var(--accent)"><rect x="197" y="82" width="6" height="7"/><rect x="384" y="82" width="6" height="7"/><rect x="197" y="298" width="6" height="7"/><rect x="384" y="298" width="6" height="7"/></g>
+          <circle cx="212" cy="46" r="4" fill="var(--accent)"/><circle cx="378" cy="300" r="4" fill="var(--accent)"/>
+          <text x="50" y="322" font-size="11" style="fill:var(--fg)">案2: 机はお風呂側、棚は車庫側</text>
+        </svg>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>案1: 机は車庫側</th><th>案2: 机はお風呂側</th></tr></thead>
+      <tbody>
+        <tr><td class="k">良い所</td><td>窓の光が机に入る。PC は机の下の左で車庫側のコンセント、プリンターは棚の右下でお風呂側のコンセント。配線が交差しない</td><td>背の高い棚を車庫側の壁一面に。机の後ろが広い。PC はお風呂側のコンセントのすぐ横</td></tr>
+        <tr><td class="k">気になる所</td><td>机と背中側の棚の間が約 70cm。椅子を引くと棚に近い。棚は奥行き 30cm までにする</td><td>窓の前は棚を作れない(窓の所だけ空ける)。机に向かうと目の前が壁</td></tr>
+        <tr><td class="k">柱</td><td colspan="2">赤い小さな四角が 2×4 の柱の位置(突っ張り)。柱どうしを棚板でつないで枠にする。上の段は軽い物だけ</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">PC は GALLERIA のミドルタワーとして、幅 約22 × 奥行き 約44cm で描いた(実物で確認)。床暖房の熱がこもらないよう、PC はキャスター付きの台に載せて床から少し浮かせる。</p>
+  </section>
+
+  <section class="sheet">
+    <h2>どこを測るか</h2>
+    <div class="figs">
+      <div>
+        <svg viewBox="0 0 420 360" role="img" aria-label="L字の部屋を上から見た図。6つの壁にAからFの記号">
+          <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern></defs>
+          <rect x="0" y="0" width="420" height="360" fill="url(#g)"/>
+          <!-- L字の床 -->
+          <path d="M60 50 H360 V170 H200 V310 H60 Z" fill="var(--paper)" stroke="var(--wall)" stroke-width="6" stroke-linejoin="round"/>
+          <!-- 寸法線 -->
+          <g stroke="var(--accent)" stroke-width="1.5" fill="none">
+            <path d="M60 30 H360"/><path d="M60 24 V36 M360 24 V36"/>
+            <path d="M380 50 V170"/><path d="M374 50 H386 M374 170 H386"/>
+            <path d="M200 190 H360" stroke-dasharray="4 3"/>
+            <path d="M220 170 V310" stroke-dasharray="4 3"/>
+            <path d="M60 330 H200"/><path d="M60 324 V336 M200 324 V336"/>
+            <path d="M40 50 V310"/><path d="M34 50 H46 M34 310 H46"/>
+          </g>
+          <g font-size="18" font-weight="700" text-anchor="middle">
+            <text x="210" y="22" style="fill:var(--accent)">A</text>
+            <text x="398" y="116" style="fill:var(--accent)">B</text>
+            <text x="280" y="208" style="fill:var(--accent)">C</text>
+            <text x="238" y="246" style="fill:var(--accent)">D</text>
+            <text x="130" y="352" style="fill:var(--accent)">E</text>
+            <text x="22" y="186" style="fill:var(--accent)">F</text>
+          </g>
+          <!-- 例: 窓・ドア・コンセント -->
+          <rect x="250" y="44" width="70" height="12" fill="var(--accent2)" opacity=".85"/>
+          <text x="285" y="76" font-size="12" text-anchor="middle" style="fill:var(--accent2)">窓(例)</text>
+          <path d="M60 230 A60 60 0 0 1 120 290" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M60 230 V290" stroke="var(--paper)" stroke-width="7"/>
+          <text x="96" y="252" font-size="12" style="fill:var(--muted)">ドア(例)</text>
+          <circle cx="360" cy="140" r="6" fill="var(--accent)"/>
+          <text x="352" y="128" font-size="12" text-anchor="end" style="fill:var(--accent)">コンセント(例)</text>
+        </svg>
+        <p class="cap">上から見た図。部屋の向きや、どちらに曲がっているかは違っていて大丈夫です。L字の6つの壁を、ぐるっと1周 A〜F の順に測ってください。窓・ドア・コンセントは、どの壁の、角から何cmの所にあるかを書きます。</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 260 360" role="img" aria-label="壁を横から見た図。天井の高さH、窓の下端の高さと窓の高さ">
+          <rect x="0" y="0" width="260" height="360" fill="url(#g)"/>
+          <path d="M30 30 H230 M30 320 H230" stroke="var(--wall)" stroke-width="6"/>
+          <text x="130" y="22" font-size="12" text-anchor="middle" style="fill:var(--muted)">天井</text>
+          <text x="130" y="344" font-size="12" text-anchor="middle" style="fill:var(--muted)">床</text>
+          <rect x="120" y="110" width="80" height="90" fill="none" stroke="var(--accent2)" stroke-width="3"/>
+          <text x="160" y="160" font-size="12" text-anchor="middle" style="fill:var(--accent2)">窓</text>
+          <g stroke="var(--accent)" stroke-width="1.5">
+            <path d="M60 30 V320"/><path d="M54 30 H66 M54 320 H66"/>
+            <path d="M215 200 V320"/><path d="M209 200 H221 M209 320 H221"/>
+            <path d="M215 110 V200" stroke-dasharray="4 3"/>
+          </g>
+          <g font-size="18" font-weight="700" style="fill:var(--accent)">
+            <text x="72" y="180">H</text>
+            <text x="224" y="266">W1</text>
+            <text x="224" y="160">W2</text>
+          </g>
+        </svg>
+        <p class="cap">壁を横から見た図。H は床から天井まで。窓があれば、床から窓の下の端まで(W1)と、窓の高さ(W2)も。突っ張り棒の長さと、棚をどこまで上げられるかに使います。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <h2>測ったものを入れる</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>記号</th><th>測るもの</th><th>寸法(cm)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">A〜F</td><td>L字の6つの壁の長さ(図の順に1周)</td><td><div class="row">
+          <input id="wA" inputmode="decimal" placeholder="A" aria-label="壁A"><input id="wB" inputmode="decimal" placeholder="B" aria-label="壁B"><input id="wC" inputmode="decimal" placeholder="C" aria-label="壁C"><input id="wD" inputmode="decimal" placeholder="D" aria-label="壁D"><input id="wE" inputmode="decimal" placeholder="E" aria-label="壁E"><input id="wF" inputmode="decimal" placeholder="F" aria-label="壁F"></div></td></tr>
+        <tr><td class="k">H</td><td>床から天井までの高さ</td><td><input id="h" inputmode="decimal" aria-label="天井の高さ" value="240"> <span class="note">聞いた値。柱は 8フィート(243.8cm)の 2×4 を、金具の説明どおりの長さに切る</span></td></tr>
+        <tr><td class="k">窓</td><td>どの壁か・角から何cm・幅・W1・W2</td><td><input id="win" class="wide" placeholder="例: A, 角から120, 幅70, W1 90, W2 90" aria-label="窓"></td></tr>
+        <tr><td class="k">ドア</td><td>どの壁か・角から何cm・幅・内開き/外開き</td><td><input id="door" class="wide" placeholder="例: F, 角から10, 幅75, 内開き" aria-label="ドア"></td></tr>
+        <tr><td class="k">コンセント</td><td>どの壁か・角から何cm・床から高さ</td><td><input id="outlet" class="wide" placeholder="例: B, 角から90, 高さ25" aria-label="コンセント"></td></tr>
+        <tr><td class="k">今の机</td><td>どの壁に沿って置いているか</td><td><input id="desk" class="wide" placeholder="例: A と B の角" aria-label="今の机の位置"></td></tr>
+        <tr><td class="k">壁</td><td>持ち家か賃貸か・ピンや画びょうが刺さるか</td><td><input id="wall" class="wide" placeholder="例: 賃貸, ピンは刺さる" aria-label="壁の種類"></td></tr>
+        <tr><td class="k">置く物</td><td>新しい書斎に置きたい物</td><td><input id="items" class="wide" placeholder="例: PC, 27型モニター, A1 mini, フィラメント" aria-label="置く物" value="ゲーミングPC(大きさ?), 25型モニター1枚(モニターアーム), A1 mini, フィラメント"> <span class="note">モニターは幅 約57cm。アームを天板に挟むので、天板は厚み 2.5cm 前後の無垢材か合板にし、挟む所は壁から少し離す</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">メジャーは壁の根元(床の近く)で測ってください。床の縁の出っ張り(巾木)があれば、その上で。分からない所は空けたままで大丈夫です。手書きの図を写真で送ってもらっても読めます。</p>
+  </section>
+
+  <section class="sheet" style="display:grid;gap:10px">
+    <h2>チャットに送る</h2>
+    <div class="row"><button id="copy" type="button">まとめてコピー</button><button id="clear" class="ghost" type="button">入力を消す</button><span id="msg" class="note" role="status"></span></div>
+    <textarea id="out" readonly aria-label="コピーする文"></textarea>
+    <p class="note tip">次にやること: この寸法で、上から見た配置の案を2〜3つ描いて、ここに載せます(柱を立てる場所、机の天板、壁のボードの位置)。</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var ids=["wA","wB","wC","wD","wE","wF","h","win","door","outlet","desk","wall","items"];
+  var labels={wA:"A",wB:"B",wC:"C",wD:"D",wE:"E",wF:"F",h:"天井H",win:"窓",door:"ドア",outlet:"コンセント",desk:"今の机",wall:"壁",items:"置く物"};
+  var out=document.getElementById("out"), msg=document.getElementById("msg");
+  function el(i){return document.getElementById(i)}
+  function build(){
+    var walls=["wA","wB","wC","wD","wE","wF"].map(function(i){return labels[i]+"="+(el(i).value||"?")}).join(" ");
+    var lines=["書斎の寸法(cm)","壁: "+walls];
+    ["h","win","door","outlet","desk","wall","items"].forEach(function(i){ if(el(i).value) lines.push(labels[i]+": "+el(i).value); });
+    out.value=lines.join("\n");
+  }
+  try{ var s=JSON.parse(localStorage.getItem("study-measure")||"{}"); ids.forEach(function(i){ if(s[i]) el(i).value=s[i]; }); }catch(e){}
+  ids.forEach(function(i){ el(i).addEventListener("input",function(){ build(); try{ var s={}; ids.forEach(function(j){s[j]=el(j).value}); localStorage.setItem("study-measure",JSON.stringify(s)); }catch(e){} }); });
+  build();
+  el("copy").addEventListener("click",function(){
+    build();
+    var done=function(){msg.textContent="コピーしました。チャットに貼ってください";};
+    var fallback=function(){out.focus();out.select();msg.textContent="選択しました。長押し(または Ctrl+C)でコピーしてください";};
+    try{ navigator.clipboard.writeText(out.value).then(done,fallback); }catch(e){ fallback(); }
+  });
+  el("clear").addEventListener("click",function(){ ids.forEach(function(i){el(i).value=""}); try{localStorage.removeItem("study-measure")}catch(e){} build(); msg.textContent="消しました"; });
+})();
+</script>
