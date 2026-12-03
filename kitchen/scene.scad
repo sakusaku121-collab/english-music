@@ -15,9 +15,9 @@ color([0.35,0.6,0.9]) if (ORIENT == "land") translate([6, pan_y - 10, ledge_z + 
 if (ORIENT == "port") color("White") hull() { translate([pan_w/2, pan_y - 6, ledge_z]) sphere(2); translate([pan_w/2, pan_y - 30, 1]) sphere(2); }
 // 鍋のふた 24cm(縁を溝に入れて前へ寄りかかる)
 gz = rail_h - groove_d;
-translate([W/2, rail_y + rail_d/2, gz]) rotate([20, 0, 0]) translate([0, 0, 120]) {
+translate([W/2, rail_y + rail_d/2, gz]) rotate([-20, 0, 0]) translate([0, 0, 120]) {
   color("Silver", 0.75) rotate([90, 0, 0]) cylinder(d = 240, h = 3, center = true);
-  color("DimGray") rotate([-90, 0, 0]) translate([0,0,1.5]) cylinder(d = 34, h = 16);
+  color("DimGray") rotate([90, 0, 0]) translate([0,0,1.5]) cylinder(d = 34, h = 16);
 }
 // 菜箸(先は受け皿の上、柄は調理台へ)
 color("BurlyWood") for (dx = [-2.6, 2.6]) hull() { translate([tray_pos[0] + tray[0]*0.2 + dx, 30, 13]) sphere(2.3); translate([tray_pos[0] + tray[0]*0.2 + dx*3, -110, 6]) sphere(2.6); }

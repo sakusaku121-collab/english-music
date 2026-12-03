@@ -1,16 +1,19 @@
-// キッチンステーション(試作1)
+// キッチンステーション(試作2)
+// 試作1から: ふたを後ろへ倒して後ろの柱に寄りかからせる(縦置きのスマホに当たらない)。受け皿を 44→80mm に深くしてお玉の頭が入るように
 // スマホ(縦・横)・菜箸/お玉の置き場(外して洗える受け皿)・鍋のふた置き・キッチンばさみ立てを1つに。
 // A1 mini の台(180mm角)に収まる。素材は PETG(PLA は 60℃前後で柔らかくなる)。
 part = "all";        // "base" / "tray" / "all"(並べて表示)
 
-W = 170; D = 140; base_t = 4; R = 8;        // 土台
+W = 170; D = 168; base_t = 4; R = 8;        // 土台
 // スマホの背もたれ
-pan_y = 62; pan_t = 5; pan_h = 80; tilt = 20; ledge_z = 18; ledge_d = 12; lip_h = 7; pan_w = 150;
+pan_y = 98; pan_t = 5; pan_h = 80; tilt = 20; ledge_z = 18; ledge_d = 12; lip_h = 7; pan_w = 150;
 cable_w = 16;                                 // 縦置きで充電ケーブルを通す切り欠き
 // 受け皿(別部品)
-tray = [140, 44, 14]; tray_wall = 2.4; tray_pos = [5, 5];
+tray = [140, 80, 14]; tray_wall = 2.4; tray_pos = [5, 5];
 // ふた立て
-rail_y = 116; rail_d = 22; rail_h = 16; groove_w = 10; groove_d = 11;
+rail_y = 123; rail_d = 22; rail_h = 16; groove_w = 10; groove_d = 11;
+// ふたの後ろの柱
+post_x0 = 18; post_w = 12; post_t = 7; post_y = 154; post_h = 70;
 // はさみ立て
 sc = [20, 50, 75]; sc_slot = [12, 34]; sc_pos = [W - 20, 4];
 
@@ -32,11 +35,16 @@ module base() {
             translate([0, pan_y - ledge_d, 0]) cube([pan_w, 3, ledge_z + lip_h]);   // 前の立ち上がり
             // 背もたれ(後ろへ 20° 倒す)
             translate([0, pan_y, ledge_z - 4]) rotate([-tilt, 0, 0]) cube([pan_w, pan_t, pan_h + 4]);
-            // 背もたれの裏の三角の補強(ふたが寄りかかる面より下)
+            // 背もたれの裏の三角の補強
             for (x = [8, pan_w / 2 - 2.5, pan_w - 13]) translate([x, 0, 0]) rotate([90, 0, 90])
-                linear_extrude(5) polygon([[pan_y + pan_t - 1, 0], [pan_y + 38, 0], [pan_y + 19, 55], [pan_y + pan_t - 1, ledge_z + 2]]);
-            // ふた立て(溝にふたの縁を入れ、背もたれの裏に寄りかからせる)
+                linear_extrude(5) polygon([[pan_y + pan_t - 1, 0], [pan_y + 28, 0], [pan_y + 14, 48], [pan_y + pan_t - 1, ledge_z + 2]]);
+            // ふた立て(溝にふたの縁を入れ、後ろへ倒して後ろの柱に寄りかからせる)
             translate([0, rail_y, 0]) rrect([W, rail_d, rail_h], 3);
+            // ふたが寄りかかる後ろの柱(2本)。ふたは後ろへ約20°倒れ、高さ約 60mm で柱に当たる
+            for (x = [post_x0, W - post_x0 - post_w]) translate([x, post_y, 0]) {
+                hull() { cube([post_w, post_t, 1]); translate([post_w / 2, 0, post_h - post_w / 2]) rotate([-90, 0, 0]) cylinder(d = post_w, h = post_t); }
+                translate([0, post_t, 0]) rotate([90, 0, 90]) linear_extrude(post_w) polygon([[0, 0], [D - post_y - post_t, 0], [0, 30]]);   // 後ろの支え
+            }
             // はさみ立て
             translate([sc_pos[0], sc_pos[1], 0]) rrect(sc, 4);
         }
