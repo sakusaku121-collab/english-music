@@ -13,10 +13,12 @@ color("BurlyWood") for (dx=[-2.5,2.5]) hull(){ translate([30.4+dx,30,14]) sphere
 // お玉は受け皿の深さを決めてから描く
 // はさみ
 color("DarkSlateGray") translate([160, 56, 57]) { cube([6,20,72]); for (dy=[-4,24]) translate([3,dy,80]) rotate([0,90,0]) rotate_extrude() translate([10,0]) circle(3.2); }
-// お玉(頭 直径70mm を受け皿の右側に立て、柄を右の柱の切り欠きに掛ける)
-bc = [112, 30, 42]; nk = [163, 92, 146];
+// お玉: 頭(直径70mm)は受け皿をまたいで、前の縁と奥の立ち上がりに乗る。口は手前・上向き。
+// 柄は頭の奥のふちから出て、右の柱の切り欠きに掛かる
+bc = [112, 32, 56]; nk = [163, 92, 146];
+rim = bc + [0, 35 * cos(62), 35 * sin(62)];          // 頭の奥のふち(柄の付け根)
 color("LightSlateGray") {
-  translate(bc) rotate([-62, 0, 0]) difference() { sphere(d = 70); sphere(d = 66); translate([-40, -40, 0]) cube(80); }
-  hull() { translate(bc + [0, 16, 28]) sphere(3); translate(nk) sphere(3); }
-  hull() { translate(nk) sphere(3); translate(nk + (nk - bc - [0,16,28]) * 0.28) sphere(3.3); }
+  translate(bc) rotate([62, 0, 0]) difference() { sphere(d = 70); sphere(d = 66); translate([-40, -40, 0]) cube(80); }
+  hull() { translate(rim) sphere(3.2); translate(nk) sphere(3); }
+  hull() { translate(nk) sphere(3); translate(nk + (nk - rim) * 0.3) sphere(3.3); }
 }
