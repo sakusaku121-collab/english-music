@@ -19,8 +19,8 @@ bell_rise  = 3.5;   // ボタン・星
 hair_rise  = 3;     // 塗りつぶした髪
 line_rise  = 0.8;   // 顔の線・細い髪の毛の線
 cheek_rise = 0.8;   // ほっぺ・耳の内側
-loop_y     = 47;    // これより上は吊り下げ輪(平たく、丈夫に)
-loop_t     = 3.5;   // 吊り下げ輪の厚み
+loop_y     = 55;    // これより上は吊り下げ輪(平たく、丈夫に)。リボンの羽の先(y≈54)まではリボンとして盛る
+loop_t     = 4;     // 吊り下げ輪の厚み
 
 c_base = "#F4E3C8"; c_black = "#2A2A2A"; c_red = "#D7262E"; c_brown = "#4A3A36";
 c_white = "#FAFAFA"; c_pink = "#F2A0A8"; c_yellow = "#F2C34B";
@@ -41,12 +41,20 @@ module grooves(top) translate([0, 0, top - groove]) linear_extrude(groove + 1) o
 module upper() intersection() { children(); translate([-200, 0]) square([400, 400]); }   // 顔の中心より上
 module lower() intersection() { children(); translate([-200, -400]) square([400, 400]); }
 
-module bow_shape() intersection() { upper() shape_red(); translate([-200, 0]) square([400, loop_y]); }
-module loop_shape() intersection() { shape_red(); translate([-200, loop_y]) square([400, 400]); }
+// リボンと吊り下げ輪のつなぎ目(loop_y)で折れないように:
+//  - リボンは「少し上まで含めた形」をふっくらさせてから loop_y で切る。切り口の所も低くならない
+//  - 吊り下げ輪は loop_overlap だけリボンの中まで下ろして、2つを重ねてつなぐ
+//    (面だけで接していると、スライサーが別々の部品として壁を作り、そこで割れる)
+loop_overlap = 4;
+module bow_shape() intersection() { upper() shape_red(); translate([-200, 0]) square([400, loop_y + 8]); }
+module loop_shape() intersection() { shape_red(); translate([-200, loop_y - loop_overlap]) square([400, 400]); }
 
 module bow() difference() {
     union() {
-        puffy(base_t + bow_rise, bow_rise) bow_shape();
+        intersection() {
+            puffy(base_t + bow_rise, bow_rise) bow_shape();
+            translate([-200, -1, -1]) cube([400, loop_y + 1, 50]);
+        }
         puffy(loop_t, 1) loop_shape();
     }
     grooves(base_t + bow_rise);
