@@ -109,7 +109,7 @@ red_dark = cv2.morphologyEx(cv2.bitwise_and(red_dark, cv2.erode(red_solid, k(9))
 
 masks = {"red": red_solid, "dark": red_dark, "white": white, "pink": pink_solid, "yellow": yellow_solid,
          "black": black, "brown": brown_thick, "brownline": brown_line, "lines": lines, "facelines": facelines}
-min_area = {"black": 40, "red": 80, "dark": 150, "white": 2000, "pink": 200, "yellow": 200,
+min_area = {"black": 40, "red": 80, "dark": 150, "white": 2000, "pink": 200, "yellow": 60,
             "brown": 300, "brownline": 60, "lines": 15, "facelines": 25}
 
 
