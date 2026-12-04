@@ -345,6 +345,66 @@ textarea{width:100%;min-height:8em;font-family:var(--mono);font-size:.85rem;back
     </div>
   </section>
 
+  <section class="sheet" style="display:grid;gap:12px">
+    <h2>案3の机の大きさ: A と B をくらべる</h2>
+    <p>机を新しくするなら、案3 は「すき間なくぴったり」にできます。天板を部屋に合わせて切ってもらい、脚を付ける形です(机は自分の脚で立つ。突っ張りの柱は棚だけ)。</p>
+    <div class="figs" style="grid-template-columns:1fr 1fr">
+      <div>
+        <svg viewBox="0 0 440 330" role="img" aria-label="案3-A。今の大きさの机120×60。机の横は約62cm、棚との間に約16cmのすき間">
+          <rect x="0" y="0" width="440" height="330" fill="url(#g)"/>
+          <path d="M195.6 40 H390.8 V305.6 H50 V182.4 H195.6 Z" fill="var(--paper)" stroke="var(--wall)" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="50" y="40" width="145.6" height="142.4" fill="var(--grid)"/>
+          <path d="M50 305.6 V193.6" stroke="var(--paper)" stroke-width="7"/>
+          <path d="M162 305.6 A112 112 0 0 0 50 193.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <rect x="197.2" y="41" width="192" height="47" fill="var(--grid)" stroke="var(--accent2)" stroke-width="2"/>
+          <rect x="282" y="36" width="40" height="8" fill="var(--accent2)"/>
+          <text x="293" y="68" font-size="10" text-anchor="middle" style="fill:var(--accent2)">棚 奥行30</text>
+          <rect x="294.8" y="114" width="95" height="191" fill="none" stroke="var(--wall)" stroke-width="2"/>
+          <rect x="295.8" y="89" width="93" height="24" fill="var(--accent)" opacity=".18"/>
+          <text x="342" y="105" font-size="9" text-anchor="middle" style="fill:var(--accent)">すき間 約16</text>
+          <rect x="372" y="165" width="6" height="91" fill="var(--wall)"/>
+          <text x="335" y="210" font-size="12" text-anchor="middle">机 120×60</text>
+          <circle cx="252" cy="212" r="34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <text x="252" y="216" font-size="10" text-anchor="middle" style="fill:var(--muted)">椅子</text>
+          <g stroke="var(--accent)" stroke-width="1.5"><path d="M195.6 140 H294.8 M195.6 135 V145 M294.8 135 V145"/></g>
+          <text x="245" y="133" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--accent)">約62</text>
+          <text x="50" y="322" font-size="11" style="fill:var(--fg)">A: 今と同じ 120×60</text>
+        </svg>
+      </div>
+      <div>
+        <svg viewBox="0 0 440 330" role="img" aria-label="案3-B。天板136×50を棚から壁までぴったり。机の横は約72cm、すき間なし">
+          <rect x="0" y="0" width="440" height="330" fill="url(#g)"/>
+          <path d="M195.6 40 H390.8 V305.6 H50 V182.4 H195.6 Z" fill="var(--paper)" stroke="var(--wall)" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="50" y="40" width="145.6" height="142.4" fill="var(--grid)"/>
+          <path d="M50 305.6 V193.6" stroke="var(--paper)" stroke-width="7"/>
+          <path d="M162 305.6 A112 112 0 0 0 50 193.6" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <rect x="197.2" y="41" width="192" height="47" fill="var(--grid)" stroke="var(--accent2)" stroke-width="2"/>
+          <rect x="282" y="36" width="40" height="8" fill="var(--accent2)"/>
+          <text x="293" y="68" font-size="10" text-anchor="middle" style="fill:var(--accent2)">棚 奥行30</text>
+          <rect x="310.8" y="89" width="79" height="216" fill="none" stroke="var(--wall)" stroke-width="2"/>
+          <rect x="372" y="165" width="6" height="91" fill="var(--wall)"/>
+          <text x="345" y="200" font-size="12" text-anchor="middle">机</text>
+          <text x="345" y="216" font-size="11" text-anchor="middle">136×50</text>
+          <circle cx="258" cy="212" r="34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <text x="258" y="216" font-size="10" text-anchor="middle" style="fill:var(--muted)">椅子</text>
+          <g stroke="var(--accent)" stroke-width="1.5"><path d="M195.6 140 H310.8 M195.6 135 V145 M310.8 135 V145"/></g>
+          <text x="253" y="133" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--accent)">約72</text>
+          <text x="50" y="322" font-size="11" style="fill:var(--fg)">B: 天板を部屋に合わせて 136×50</text>
+        </svg>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>A: 120×60(今と同じ大きさ)</th><th>B: 136×50(部屋に合わせて切る)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">見た目</td><td>棚と机の間に 約16cm のすき間</td><td>棚から壁まで一続き。すき間なし</td></tr>
+        <tr><td class="k">椅子の所</td><td>机の横 約62cm(少し窮屈)</td><td>机の横 約72cm(+10cm)</td></tr>
+        <tr><td class="k">机の上</td><td>奥行き60。物を置く余裕がある</td><td>奥行き50。モニターはアームで浮かせるので足りる。長さは +16cm</td></tr>
+        <tr><td class="k">買い方</td><td>既製品から選べる</td><td>天板をサイズ指定で注文(1cm単位で切ってくれる店がある)+脚</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">136 と 50 は図面からの見込み。注文する前に、棚の奥行きを決めてから実際に測って決めます。</p>
+  </section>
+
   <section class="sheet">
     <h2>どこを測るか</h2>
     <div class="figs">
