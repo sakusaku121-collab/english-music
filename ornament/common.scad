@@ -55,7 +55,8 @@ module bow() difference() {
 
 module fur()    difference() { puffy(base_t + fur_rise, fur_rise) shape_white(); grooves(base_t + fur_rise); }
 module cheeks() difference() { puffy(base_t + cheek_rise, 0.6) shape_pink(); grooves(base_t + cheek_rise); }
-module bell()   difference() { puffy(base_t + bell_rise, bell_rise) shape_yellow(); grooves(base_t + bell_rise); }
+// 小さい星は丸めると消えてしまうので、高さ base_t+bell_rise-1 までは形のまま立ち上げる(髪の上でも見える)
+module bell()   difference() { union() { puffy(base_t + bell_rise, bell_rise) shape_yellow(); linear_extrude(base_t + bell_rise - 1) shape_yellow(); } grooves(base_t + bell_rise); }
 module hair()   difference() { puffy(base_t + hair_rise, 1.5) shape_brown(); grooves(base_t + hair_rise); }
 module hair_lines() linear_extrude(base_t + line_rise) shape_brownline();
 module face_lines() linear_extrude(base_t + line_rise) shape_black();
