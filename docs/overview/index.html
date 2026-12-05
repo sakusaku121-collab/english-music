@@ -161,6 +161,48 @@ section[role="tabpanel"]{min-width:0}
 <text x="265.1" y="275.9" font-size="11" text-anchor="middle" fill="var(--ink)">2</text>
 <rect x="224.8" y="118.2" width="31.2" height="31.2" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
 <text x="240.4" y="137.8" font-size="9" text-anchor="middle" fill="var(--ink)">ESC</text></svg><figcaption>今の天面(上から見た図。上が前、左が手のひら側)。点線の丸は親指が届く範囲の見込み</figcaption></figure>
+
+      <h3 style="margin-top:6px">分かったこと(2026-12-05): 天面の届きは「親指の長さ」だけでなく「手のひらの大きさ」で決まる</h3>
+      <div class="shots">
+        <figure><svg viewBox="0 0 300 300" role="img" aria-label="大人: 手の腹を土台に置く" style="width:100%;height:auto">
+<path d="M40 270 H260" stroke="var(--ink)" stroke-width="3"/>
+<path d="M120 270 L140 80 L230 50 L235 70 L170 95 L175 270 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+<rect x="60" y="255" width="70" height="15" fill="var(--later-soft)" stroke="var(--muted)"/>
+<text x="95" y="290" font-size="10" text-anchor="middle" fill="var(--muted)">土台</text>
+<ellipse cx="95" cy="250" rx="28" ry="16" fill="var(--done)" opacity=".35"/>
+<text x="95" y="254" font-size="10" text-anchor="middle" fill="var(--ink)">手の腹</text>
+<path d="M105 238 Q120 156.0 200 62" fill="none" stroke="var(--done)" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+<text x="150" y="25" font-size="12" text-anchor="middle" fill="var(--ink)">大人: 手の腹を土台に置く</text>
+<text x="230" y="40" font-size="10" text-anchor="middle" fill="var(--muted)">天面の 4</text>
+<text x="150" y="220" font-size="10" fill="var(--ink)">親指が 4 まで届く</text>
+</svg><figcaption>大人は手の腹を土台に置いたまま、親指が天面全体に届く</figcaption></figure>
+        <figure><svg viewBox="0 0 300 300" role="img" aria-label="子ども: 手の腹を土台に置く" style="width:100%;height:auto">
+<path d="M40 270 H260" stroke="var(--ink)" stroke-width="3"/>
+<path d="M120 270 L140 80 L230 50 L235 70 L170 95 L175 270 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+<rect x="60" y="255" width="70" height="15" fill="var(--later-soft)" stroke="var(--muted)"/>
+<text x="95" y="290" font-size="10" text-anchor="middle" fill="var(--muted)">土台</text>
+<ellipse cx="95" cy="250" rx="28" ry="16" fill="var(--accent)" opacity=".35"/>
+<text x="95" y="254" font-size="10" text-anchor="middle" fill="var(--ink)">手の腹</text>
+<path d="M105 238 Q120 175.0 165 100" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+<text x="150" y="25" font-size="12" text-anchor="middle" fill="var(--ink)">子ども: 手の腹を土台に置く</text>
+<text x="230" y="40" font-size="10" text-anchor="middle" fill="var(--muted)">天面の 4</text>
+<text x="150" y="220" font-size="10" fill="var(--ink)">届かない(手のひらも小さい)</text>
+</svg><figcaption>子どもは手のひらが小さいので、手の腹を土台に置くと、親指の付け根そのものが低く・遠くなる</figcaption></figure>
+        <figure><svg viewBox="0 0 300 300" role="img" aria-label="子ども: 手を浮かせる" style="width:100%;height:auto">
+<path d="M40 270 H260" stroke="var(--ink)" stroke-width="3"/>
+<path d="M120 270 L140 80 L230 50 L235 70 L170 95 L175 270 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+<rect x="60" y="255" width="70" height="15" fill="var(--later-soft)" stroke="var(--muted)"/>
+<text x="95" y="290" font-size="10" text-anchor="middle" fill="var(--muted)">土台</text>
+<ellipse cx="95" cy="190" rx="28" ry="16" fill="var(--now)" opacity=".35"/>
+<text x="95" y="194" font-size="10" text-anchor="middle" fill="var(--ink)">手の腹</text>
+<path d="M105 178 Q120 125.0 205 60" fill="none" stroke="var(--now)" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+<text x="150" y="25" font-size="12" text-anchor="middle" fill="var(--ink)">子ども: 手を浮かせる</text>
+<text x="230" y="40" font-size="10" text-anchor="middle" fill="var(--muted)">天面の 4</text>
+<text x="150" y="160" font-size="10" fill="var(--ink)">4 は届くが 1・2 が遠くなる</text>
+</svg><figcaption>手を浮かせると付け根が上がって 4 に届く。そのかわり手前の 1・2 から離れる</figcaption></figure>
+      </div>
+      <p><b>つまり</b>: 天面の扇の大きさは合っていて、ずれているのは「親指の付け根の位置」。付け根の位置は、手の腹を置く土台の高さで決まる。<b>土台の高さ(手の腹を置く所)を、手の大きさに合わせて変えられれば</b>、天面はそのままで子どもも全部届く見込み。</p>
+      <p class="who">刷らずに試す方法: 土台の手の腹が乗る所に、たたんだハンカチやコースターを重ねて高くし、手の腹を置いたまま 4・2・1・ESC に届く高さを探す。</p>
       <h3 style="margin-top:6px">直し方の案</h3>
       <div class="shots">
         <figure><svg viewBox="0 0 440 340" role="img" aria-label="天面ごと全体を小さくしたSサイズと今のMサイズ" style="width:100%;height:auto"><polygon points="13.4,159.5 23.6,133.5 36.0,105.4 59.2,74.9 95.5,76.2 128.1,81.9 156.9,96.8 171.2,119.4 177.4,147.6 178.6,185.3 174.6,222.8 168.0,248.8 159.0,259.5 136.4,265.3 109.8,272.3 87.2,253.5 64.6,227.5 50.3,204.1 36.0,183.0" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
