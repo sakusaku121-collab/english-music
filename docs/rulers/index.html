@@ -1,0 +1,143 @@
+<title>測る道具の案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 工作台の上に並べた道具カード。1枚に1つの道具と、それで解ける過去の困りごと */
+:root{
+  --bg:#f3f4f1; --paper:#ffffff; --fg:#1f2422; --muted:#5f6a66; --line:#cdd3d0;
+  --accent:#d0582c; --accent-soft:#fbe8df; --ok:#2f7d5b; --grid:#e6eae8;
+  --sans:"Zen Kaku Gothic New",system-ui,"Hiragino Sans",sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151918; --paper:#1d2321; --fg:#e6ebe9; --muted:#9aa5a1; --line:#38423f;
+  --accent:#ff8d5e; --accent-soft:#3a2219; --ok:#63c497; --grid:#252c2a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151918; --paper:#1d2321; --fg:#e6ebe9; --muted:#9aa5a1; --line:#38423f;
+  --accent:#ff8d5e; --accent-soft:#3a2219; --ok:#63c497; --grid:#252c2a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:960px;margin:0 auto;display:grid;gap:20px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance} h2{font-size:1.1rem;margin:0;text-wrap:balance}
+p{margin:0;max-width:65ch} .muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card.top{border:2px solid var(--accent)}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--accent)}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--sans)}
+ul{margin:0;padding-left:1.2em}
+table{border-collapse:collapse;width:100%;font-size:.95rem} th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl{overflow-x:auto}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:6px">
+    <h1>測る道具の案</h1>
+    <p class="muted">これまでの相談で「測れなくて困った」「測るのに手間がかかった」場面から、刷っておくと効く道具を選んだ。ノギスそのものは買う方が正確(下の表)。</p>
+  </header>
+
+  <section class="card">
+    <h2>まず結論: ノギスは買う、ゲージ類を刷る</h2>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>刷ったノギス</th><th>買ったデジタルノギス</th></tr></thead>
+      <tbody>
+        <tr><td>正確さ</td><td>0.3〜0.5mm ずれる(すき間・しなり)</td><td>0.02mm(穴やネジの太さまで分かる)</td></tr>
+        <tr><td>値段</td><td>フィラメント 20g 程度</td><td>1,500〜2,500円</td></tr>
+        <tr><td>向いている所</td><td>だいたいの寸法</td><td>スイッチの深さ、ネジ、ボタンの穴、商品の外形</td></tr>
+      </tbody>
+    </table></div>
+    <p>コントローラーの部品(スティック・スイッチ)の深さを測るときは、0.5mm の差でぶつかるかどうかが変わる。そこはデジタルノギスを使う。<b>刷って役に立つのは、ノギスでは測りにくいものを測る道具</b>。</p>
+  </section>
+
+  <div class="grid">
+    <!-- 1 段差ゲージ -->
+    <section class="card top">
+      <span class="tag">おすすめ 1 ・ 今すぐ使う</span>
+      <h2>段差ゲージ(高さの階段)</h2>
+      <svg viewBox="0 0 300 170" role="img" aria-label="2mmずつ高くなる階段状のブロック。各段に高さの数字">
+        <rect width="300" height="170" fill="var(--grid)"/>
+        <g fill="var(--paper)" stroke="var(--fg)" stroke-width="1.4">
+          <rect x="20" y="140" width="26" height="10"/><rect x="46" y="130" width="26" height="20"/><rect x="72" y="120" width="26" height="30"/><rect x="98" y="110" width="26" height="40"/>
+          <rect x="124" y="100" width="26" height="50"/><rect x="150" y="90" width="26" height="60"/><rect x="176" y="80" width="26" height="70"/><rect x="202" y="70" width="26" height="80"/>
+          <rect x="228" y="60" width="26" height="90"/><rect x="254" y="50" width="26" height="100"/>
+        </g>
+        <g font-size="10" text-anchor="middle" fill="var(--fg)">
+          <text x="33" y="135">2</text><text x="59" y="125">4</text><text x="85" y="115">6</text><text x="111" y="105">8</text><text x="137" y="95">10</text><text x="163" y="85">12</text><text x="189" y="75">14</text><text x="215" y="65">16</text><text x="241" y="55">18</text><text x="267" y="45">20</text>
+        </g>
+        <text x="150" y="22" font-size="11" text-anchor="middle" fill="var(--muted)">横から見た図(数字は mm)</text>
+      </svg>
+      <p><b>解けること</b>: 土台の手の腹が乗る所を、どれだけ上げれば子どもが 4・2・1 に届くか。ハンカチを重ねる代わりに、段を選んで置くだけ。前のボタンの盛り上がりの高さ(T3)の確かめにも使える。</p>
+      <p class="muted">大きさ 約 26×260mm(2本に分けて刷る)、約 25g。</p>
+    </section>
+
+    <!-- 2 穴とネジのゲージ -->
+    <section class="card top">
+      <span class="tag">おすすめ 2</span>
+      <h2>穴とネジのゲージ(カード)</h2>
+      <svg viewBox="0 0 300 170" role="img" aria-label="直径2から6mmの穴が並んだカード。M3 M4 の印と、すき間の違う穴の列">
+        <rect width="300" height="170" fill="var(--grid)"/>
+        <rect x="15" y="25" width="270" height="125" rx="10" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.4"/>
+        <g fill="var(--bg)" stroke="var(--fg)">
+          <circle cx="45" cy="65" r="5"/><circle cx="80" cy="65" r="6.2"/><circle cx="118" cy="65" r="7.5"/><circle cx="158" cy="65" r="8.7"/><circle cx="200" cy="65" r="10"/><circle cx="245" cy="65" r="12.5"/>
+          <circle cx="60" cy="118" r="7.5"/><circle cx="95" cy="118" r="7.7"/><circle cx="130" cy="118" r="7.9"/><circle cx="165" cy="118" r="8.1"/><circle cx="200" cy="118" r="8.3"/>
+        </g>
+        <g font-size="10" text-anchor="middle" fill="var(--fg)">
+          <text x="45" y="88">2</text><text x="80" y="88">2.5</text><text x="118" y="88">M3</text><text x="158" y="88">3.5</text><text x="200" y="88">M4</text><text x="245" y="92">5</text>
+          <text x="60" y="140">3.0</text><text x="95" y="140">3.1</text><text x="130" y="140">3.2</text><text x="165" y="140">3.3</text><text x="200" y="140">3.4</text>
+        </g>
+        <text x="245" y="122" font-size="9" text-anchor="middle" fill="var(--muted)">すき間</text><text x="245" y="134" font-size="9" text-anchor="middle" fill="var(--muted)">の列</text>
+        <text x="150" y="16" font-size="11" text-anchor="middle" fill="var(--muted)">上の列: ネジの太さ当て / 下の列: 穴の大きさの合わせ</text>
+      </svg>
+      <p><b>解けること</b>: 手持ちのネジが M3 か M4 か(スプールハンドルのとき)。スペーサーの穴をいくつにすれば合うか。このプリンターで刷った穴が何 mm 小さく出るか(以後の設計に反映できる)。</p>
+      <p class="muted">大きさ 約 85×55mm(カードサイズ)、約 8g。</p>
+    </section>
+
+    <!-- 3 写真用L字 -->
+    <section class="card">
+      <span class="tag">おすすめ 3</span>
+      <h2>写真用の L 字スケール</h2>
+      <svg viewBox="0 0 300 170" role="img" aria-label="目盛りの付いたL字の板。角に物や手を置いて写真を撮る">
+        <rect width="300" height="170" fill="var(--grid)"/>
+        <path d="M40 30 H70 V120 H260 V150 H40 Z" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.4"/>
+        <g stroke="var(--fg)">
+          <path d="M70 130 V120 M90 126 V120 M110 130 V120 M130 126 V120 M150 130 V120 M170 126 V120 M190 130 V120 M210 126 V120 M230 130 V120 M250 126 V120"/>
+          <path d="M60 120 H70 M64 100 H70 M60 80 H70 M64 60 H70 M60 40 H70"/>
+        </g>
+        <ellipse cx="140" cy="88" rx="55" ry="26" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="140" y="92" font-size="11" text-anchor="middle" fill="var(--fg)">手・部品</text>
+        <g fill="var(--fg)"><circle cx="55" cy="45" r="4"/><circle cx="55" cy="135" r="4"/><circle cx="245" cy="135" r="4"/></g>
+        <text x="150" y="20" font-size="11" text-anchor="middle" fill="var(--muted)">角に当てて真上から撮る。黒い丸3つで傾きを直せる</text>
+      </svg>
+      <p><b>解けること</b>: 土台の足の裏や、手の写真から寸法を読むとき、これまでは A4 の紙の角を使って歪みを直していた。目盛りと印があれば、写真1枚で私が mm で読める。</p>
+      <p class="muted">大きさ 約 170×170mm(A1 mini の台いっぱい)、約 30g。</p>
+    </section>
+
+    <!-- 4 輪郭ゲージ -->
+    <section class="card">
+      <span class="tag">あとで</span>
+      <h2>型取りゲージ(くし形)</h2>
+      <svg viewBox="0 0 300 170" role="img" aria-label="細い棒が並んだくし形の道具。曲面に押し当てると形が写る">
+        <rect width="300" height="170" fill="var(--grid)"/>
+        <rect x="30" y="40" width="240" height="14" fill="var(--paper)" stroke="var(--fg)"/>
+        <rect x="30" y="100" width="240" height="14" fill="var(--paper)" stroke="var(--fg)"/>
+        <g stroke="var(--fg)" stroke-width="2.4">
+          <path d="M40 30 V128"/><path d="M50 36 V134"/><path d="M60 42 V140"/><path d="M70 48 V146"/><path d="M80 52 V150"/><path d="M90 55 V153"/><path d="M100 57 V155"/><path d="M110 58 V156"/><path d="M120 58 V156"/><path d="M130 57 V155"/><path d="M140 55 V153"/><path d="M150 52 V150"/><path d="M160 48 V146"/><path d="M170 44 V142"/><path d="M180 40 V138"/><path d="M190 36 V134"/><path d="M200 33 V131"/><path d="M210 31 V129"/><path d="M220 30 V128"/><path d="M230 30 V128"/><path d="M240 30 V128"/><path d="M250 30 V128"/><path d="M260 30 V128"/>
+        </g>
+        <text x="150" y="20" font-size="11" text-anchor="middle" fill="var(--muted)">既製品の握る所に押し当てると、断面の形が写る</text>
+      </svg>
+      <p><b>解けること</b>: 既製品の握る所の断面や、ボタンの盛り上がりの形を、写真より正確に写せる。部品が多い(棒 40 本前後)ので、必要になってから。</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>刷る順番の提案</h2>
+    <ul>
+      <li><b>段差ゲージ</b>: 今の「土台を何 mm 上げれば子どもが届くか」にそのまま使える</li>
+      <li><b>穴とネジのゲージ</b>: 1回刷れば、以後の穴の設計がこのプリンターに合う</li>
+      <li><b>L 字スケール</b>: 写真で寸法を送ってもらう回数が多いので、その手間が減る</li>
+      <li>デジタルノギスは、コントローラーの部品が届く前に1本買っておく</li>
+    </ul>
+    <p class="muted">どれから作るか決まったら、寸法を詰めた図を見せてから STL を作る。</p>
+  </section>
+</div>
