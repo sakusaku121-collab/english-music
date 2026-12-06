@@ -1,0 +1,210 @@
+<title>ゲージ四点セット</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 工具カタログの見開き。黒い本体に白い刻印、差し色はオレンジ1色。どの図も同じ線の太さと寸法線の描き方 */
+:root{
+  --bg:#121416; --panel:#1a1d20; --panel2:#202428; --fg:#eceef0; --muted:#98a0a8; --line:#33383d;
+  --body:#2a2e33; --edge:#4a5057; --mark:#f4f4f2; --accent:#ff7a2f; --accent-dim:#5a2f17; --gray18:#7b7d7f;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:28px}
+.hero{display:grid;gap:10px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent)}
+h1{font-family:var(--sans);font-weight:900;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.2;margin:0;text-wrap:balance;letter-spacing:.02em}
+h2{font-size:1.25rem;margin:0;font-weight:900;text-wrap:balance}
+h3{font-size:1rem;margin:0;font-weight:700}
+p{margin:0;max-width:66ch} .muted{color:var(--muted)}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rule div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:4px}
+.rule b{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:500}
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+@media (max-width:760px){.tool{grid-template-columns:1fr}}
+.tool > *{min-width:0}
+.no{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.1em}
+.fig{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--mono)}
+.side{display:grid;gap:12px;align-content:start}
+.ref{border-left:2px solid var(--accent);padding-left:12px;display:grid;gap:4px}
+.ref span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:400;font-size:.8rem;width:7em}
+td.num{font-family:var(--mono)}
+ul{margin:0;padding-left:1.2em}
+.later{opacity:.82}
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--accent);color:var(--accent)}
+.chip.dim{border-color:var(--edge);color:var(--muted)}
+a{color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">MEASURING KIT ・ A1 MINI ・ 案 1</span>
+    <h1>ゲージ四点セット</h1>
+    <p class="muted">ノギスは買う。ノギスで測りにくいものを測る道具を、世の中の定番の工具を下敷きにして、ひとそろいの見た目で作る。どれもこれまでの相談で実際に困った場面に効くもの。</p>
+  </header>
+
+  <section class="rule" aria-label="4点に共通する決まり">
+    <div><b>本体</b><span>マットな黒(PLA)。角はすべて 1mm の面取りで、光が縁に細く入る</span></div>
+    <div><b>刻印</b><span>数字と目盛りは白。最後の数層だけ白いフィラメントに替えて刷る(一時停止で入れ替え。2本掛けのスプールホルダーが生きる)</span></div>
+    <div><b>差し色</b><span>オレンジは「よく使う所」の1か所だけ(段差ゲージの 10mm、ネジの M3・M4 など)</span></div>
+    <div><b>文字</b><span>数字は等幅の太字。単位は書かず、mm で統一</span></div>
+  </section>
+
+  <!-- 1 段差ゲージ -->
+  <section class="tool">
+    <div class="fig">
+      <svg viewBox="0 0 560 330" role="img" aria-label="段差ゲージ。2本の階段状のバーを上と横から描いた図。2から20mmまで2mmおき">
+        <text x="18" y="24" font-size="11" fill="var(--muted)">SIDE ・ 横から</text>
+        <g transform="translate(30,40)">
+          <path d="M0 150 V140 H50 V130 H100 V120 H150 V110 H200 V100 H250 V150 Z" fill="var(--body)" stroke="var(--edge)" stroke-width="1.5"/>
+          <path d="M260 150 V90 H310 V80 H360 V70 H410 V60 H460 V50 H510 V150 Z" fill="var(--body)" stroke="var(--edge)" stroke-width="1.5"/>
+          <g font-size="12" font-weight="700" text-anchor="middle" fill="var(--mark)">
+            <text x="25" y="136">2</text><text x="75" y="126">4</text><text x="125" y="116">6</text><text x="175" y="106">8</text><text x="225" y="96" fill="var(--accent)">10</text>
+            <text x="285" y="86">12</text><text x="335" y="76">14</text><text x="385" y="66">16</text><text x="435" y="56">18</text><text x="485" y="46">20</text>
+          </g>
+          <g stroke="var(--muted)" stroke-width="1" fill="none"><path d="M0 172 H250 M0 166 V178 M250 166 V178"/><path d="M520 50 V150 M514 50 H526 M514 150 H526"/></g>
+          <text x="125" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">125</text>
+          <text x="532" y="104" font-size="11" fill="var(--muted)">20</text>
+        </g>
+        <text x="18" y="252" font-size="11" fill="var(--muted)">TOP ・ 上から(段の面に数字)</text>
+        <g transform="translate(30,262)">
+          <rect x="0" y="0" width="250" height="44" rx="4" fill="var(--body)" stroke="var(--edge)"/>
+          <g stroke="var(--edge)"><path d="M50 0 V44 M100 0 V44 M150 0 V44 M200 0 V44"/></g>
+          <g font-size="13" font-weight="700" text-anchor="middle" fill="var(--mark)"><text x="25" y="27">2</text><text x="75" y="27">4</text><text x="125" y="27">6</text><text x="175" y="27">8</text><text x="225" y="27" fill="var(--accent)">10</text></g>
+          <rect x="260" y="0" width="250" height="44" rx="4" fill="var(--body)" stroke="var(--edge)"/>
+          <g stroke="var(--edge)"><path d="M310 0 V44 M360 0 V44 M410 0 V44 M460 0 V44"/></g>
+          <g font-size="13" font-weight="700" text-anchor="middle" fill="var(--mark)"><text x="285" y="27">12</text><text x="335" y="27">14</text><text x="385" y="27">16</text><text x="435" y="27">18</text><text x="485" y="27">20</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="side">
+      <span class="no">01 ・ 今すぐ使う</span>
+      <h2>段差ゲージ</h2>
+      <div class="ref"><span>下敷きにした工具</span><p>木工の「セットアップブロック」(真鍮の段付きブロック)と、機械加工の段付きブロック。段を選んで置くだけで高さが決まる。</p></div>
+      <table>
+        <tr><th>使い道</th><td>土台の手の腹の所を何 mm 上げれば、子どもが 4・2・1 に届くか。前のボタンの盛り上がりの高さの確かめ</td></tr>
+        <tr><th>大きさ</th><td class="num">125 × 22 mm × 2本(段 2〜10 / 12〜20)</td></tr>
+        <tr><th>かっこよさ</th><td>段の縁を面取りして、段ごとに光の線が入る。数字は段の上の面に白で</td></tr>
+        <tr><th>量・時間</th><td class="num">約 30g ・ 約 1.5時間(見込み)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2 ネジと穴 -->
+  <section class="tool">
+    <div class="fig">
+      <svg viewBox="0 0 560 330" role="img" aria-label="ネジと穴のゲージ。カード型の板に、M2からM6の穴の列、すき間を変えた3mmの穴の列、縁にネジの長さを測る目盛りと止め">
+        <text x="18" y="24" font-size="11" fill="var(--muted)">TOP ・ 上から(85 × 54 = カードの大きさ)</text>
+        <g transform="translate(40,40)">
+          <rect x="0" y="0" width="480" height="270" rx="22" fill="var(--body)" stroke="var(--edge)" stroke-width="1.5"/>
+          <!-- ネジ穴の列 -->
+          <text x="22" y="34" font-size="11" fill="var(--muted)">ネジの太さ</text>
+          <g fill="var(--bg)" stroke="var(--edge)">
+            <circle cx="60" cy="88" r="11"/><circle cx="120" cy="88" r="16.5"/><circle cx="190" cy="88" r="22"/><circle cx="270" cy="88" r="27.5"/><circle cx="362" cy="88" r="33"/>
+          </g>
+          <circle cx="120" cy="88" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="190" cy="88" r="25.5" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <g font-size="13" font-weight="700" text-anchor="middle" fill="var(--mark)"><text x="60" y="140">M2</text><text x="120" y="140" fill="var(--accent)">M3</text><text x="190" y="140" fill="var(--accent)">M4</text><text x="270" y="140">M5</text><text x="362" y="140">M6</text></g>
+          <!-- すき間の列 -->
+          <text x="22" y="172" font-size="11" fill="var(--muted)">このプリンターの穴(M3 用)</text>
+          <g fill="var(--bg)" stroke="var(--edge)"><circle cx="60" cy="208" r="15"/><circle cx="115" cy="208" r="15.5"/><circle cx="170" cy="208" r="16"/><circle cx="225" cy="208" r="16.5"/><circle cx="280" cy="208" r="17"/></g>
+          <g font-size="11" text-anchor="middle" fill="var(--mark)"><text x="60" y="245">3.0</text><text x="115" y="245">3.1</text><text x="170" y="245">3.2</text><text x="225" y="245">3.3</text><text x="280" y="245">3.4</text></g>
+          <!-- 長さの目盛り -->
+          <rect x="340" y="160" width="118" height="90" rx="6" fill="var(--panel2)" stroke="var(--edge)"/>
+          <path d="M346 172 V238" stroke="var(--mark)" stroke-width="3"/>
+          <g stroke="var(--mark)"><path d="M346 205 H456"/><path d="M366 199 V205 M386 196 V205 M406 199 V205 M426 196 V205 M446 199 V205"/></g>
+          <g font-size="9" text-anchor="middle" fill="var(--mark)"><text x="386" y="190">10</text><text x="426" y="190">20</text></g>
+          <text x="399" y="232" font-size="10" text-anchor="middle" fill="var(--muted)">ネジの長さ</text>
+          <circle cx="446" cy="26" r="9" fill="var(--bg)" stroke="var(--edge)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="side">
+      <span class="no">02</span>
+      <h2>ネジと穴のゲージ</h2>
+      <div class="ref"><span>下敷きにした工具</span><p>工具店の「板型のネジ太さチェッカー」(穴に差して太さを当てる)と、ボルトの長さを当てる目盛り付きの止め。カードの大きさで財布や工具箱に入る。</p></div>
+      <table>
+        <tr><th>使い道</th><td>手持ちのネジが M3 か M4 か(スプールハンドルのとき)。ネジの長さ。スペーサーの穴の大きさ決め</td></tr>
+        <tr><th>おまけ</th><td>下の列で、このプリンターの穴が何 mm 小さく出るかが分かる。以後の設計の穴を、最初から合う大きさにできる</td></tr>
+        <tr><th>大きさ</th><td class="num">85 × 54 × 3 mm ・ 吊り下げ穴つき</td></tr>
+        <tr><th>量・時間</th><td class="num">約 12g ・ 約 40分(見込み)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3 写真スケール -->
+  <section class="tool">
+    <div class="fig">
+      <svg viewBox="0 0 560 360" role="img" aria-label="写真用のL字スケール。灰色の本体、mm目盛り、角と両端に3つの円">
+        <text x="18" y="24" font-size="11" fill="var(--muted)">TOP ・ 上から</text>
+        <g transform="translate(50,40)">
+          <path d="M0 0 H52 V250 H460 V302 H0 Z" fill="var(--gray18)" stroke="var(--edge)" stroke-width="1.5"/>
+          <g stroke="var(--fg)" stroke-width="1.2">
+            <path d="M52 250 V236 M72 250 V242 M92 250 V242 M112 250 V236 M132 250 V242 M152 250 V242 M172 250 V236 M192 250 V242 M212 250 V242 M232 250 V236 M252 250 V242 M272 250 V242 M292 250 V236 M312 250 V242 M332 250 V242 M352 250 V236 M372 250 V242 M392 250 V242 M412 250 V236"/>
+            <path d="M52 250 H38 M52 230 H44 M52 210 H44 M52 190 H38 M52 170 H44 M52 150 H44 M52 130 H38 M52 110 H44 M52 90 H44 M52 70 H38 M52 50 H44 M52 30 H44"/>
+          </g>
+          <g font-size="11" font-weight="700" fill="var(--fg)" text-anchor="middle"><text x="112" y="230">2</text><text x="172" y="230">4</text><text x="232" y="230">6</text><text x="292" y="230">8</text><text x="352" y="230">10</text><text x="412" y="230">12</text></g>
+          <g fill="none" stroke="var(--fg)" stroke-width="5"><circle cx="26" cy="276" r="17"/><circle cx="26" cy="30" r="17"/><circle cx="430" cy="276" r="17"/></g>
+          <text x="250" y="284" font-size="11" text-anchor="middle" fill="var(--fg)">cm</text>
+          <g stroke="var(--accent)" stroke-width="1" fill="none"><path d="M-20 0 V302 M-26 0 H-14 M-26 302 H-14"/></g>
+          <text x="-30" y="154" font-size="11" fill="var(--accent)" transform="rotate(-90 -30 154)">160</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side">
+      <span class="no">03</span>
+      <h2>写真用 L 字スケール</h2>
+      <div class="ref"><span>下敷きにした工具</span><p>鑑識が写真を撮るときに使う「ABFO No.2」スケール。L 字の灰色の板に mm 目盛りと、角と両端の3つの円(内径 19.75mm・外径 23mm)。円が楕円に写った形から、写真の傾きを直せる。</p></div>
+      <table>
+        <tr><th>使い道</th><td>手・足の裏・部品の写真から、私が mm で寸法を読む。これまでの「A4 の紙の角で歪みを直す」が、写真1枚で済む</td></tr>
+        <tr><th>変えた所</th><td>本物は 10cm 角。手が入るように、脚を 16cm に伸ばす(円の大きさは本物と同じ)</td></tr>
+        <tr><th>色</th><td>灰色の本体に黒の目盛り(本物の 18% 灰色に近い色)。光が反射しにくい</td></tr>
+        <tr><th>量・時間</th><td class="num">約 25g ・ 約 1時間(見込み)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 型取り -->
+  <section class="tool later">
+    <div class="fig">
+      <svg viewBox="0 0 560 250" role="img" aria-label="型取りゲージ。2本の枠の間に細い棒がたくさん並び、押し当てた物の形が写る">
+        <text x="18" y="24" font-size="11" fill="var(--muted)">FRONT ・ 前から</text>
+        <g transform="translate(40,40)">
+          <rect x="0" y="40" width="480" height="20" rx="4" fill="var(--body)" stroke="var(--edge)"/>
+          <rect x="0" y="120" width="480" height="20" rx="4" fill="var(--body)" stroke="var(--edge)"/>
+          <g stroke="var(--mark)" stroke-width="3" id="pins"></g>
+          <rect x="430" y="36" width="34" height="28" rx="6" fill="var(--accent-dim)" stroke="var(--accent)"/>
+          <text x="447" y="54" font-size="9" text-anchor="middle" fill="var(--accent)">LOCK</text>
+        </g>
+      </svg>
+    </div>
+    <div class="side">
+      <span class="no">04 ・ あとで</span><span class="chip dim">必要になったら</span>
+      <h2>型取りゲージ</h2>
+      <div class="ref"><span>下敷きにした工具</span><p>大工道具の「コンターゲージ(型取りゲージ)」。細い棒を押し当てると、曲面の断面がそのまま写る。つまみで棒を固定できる型。</p></div>
+      <table>
+        <tr><th>使い道</th><td>既製品の握る所の断面や、ボタンの盛り上がりの形を、写真より正確に写す</td></tr>
+        <tr><th>注意</th><td>棒が 50 本前後と部品が多い。市販品は千円台で買えるので、買う方が早いかもしれない</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="tool" style="grid-template-columns:1fr">
+    <div class="side">
+      <h2>次の進め方</h2>
+      <ul>
+        <li>この見た目の方向でよいか決める(黒 × 白の刻印 × オレンジ1か所)</li>
+        <li>01 の段差ゲージから、寸法を詰めた図 → STL の順で作る。刷る前に、データの確認(形が閉じているか・一番下の層)をしてから渡す</li>
+        <li>白い刻印は「一時停止」で入れ替える。やり方は、刷るときに画面ごとに説明する</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<script>
+(function(){var g=document.getElementById('pins');if(!g)return;var s='';for(var i=0;i<46;i++){var x=12+i*10;var d=Math.round(26*Math.exp(-Math.pow((i-22)/9,2)));s+='<path d="M'+x+' '+(20+d)+' V'+(160+d)+'"/>';}g.innerHTML=s;})();
+</script>
