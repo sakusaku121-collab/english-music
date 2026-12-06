@@ -1,0 +1,233 @@
+<title>バリ取りツール ケース案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: shop-drawing clarity
+   IDEA a workshop tool sheet: the real tool drawn to scale, blue like the handle
+   PICTURE the tool + blades drawn with dimensions; then three case sketches
+   COLOUR white ground, ink, WORKPRO blue #1f4fd1, amber for "測ってほしい所"
+   TYPE Zen Kaku Gothic New 900 + 400
+   LAYOUT title, tool drawing full width; 3 option cards; measuring diagram + list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#12151c,#e8ebf2);--sub:light-dark(#555c6b,#a3abbb);--line:light-dark(#d5d9e2,#2b3240);--blue:light-dark(#1f4fd1,#6f97ff);--blueSoft:light-dark(#e8eefc,#17223d);--amber:light-dark(#c25e00,#ffae4d);--amberSoft:light-dark(#fff1e2,#3a2610);--metal:light-dark(#8a909c,#9aa1ad);--black:light-dark(#22252b,#5a606b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+h2{font-size:24px;margin:0 0 6px;font-weight:900}
+.lead{color:var(--sub);margin:0 0 20px;max-width:62ch}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:16px}
+.facts div{border-top:3px solid var(--blue);padding-top:6px}
+.facts b{display:block;font-size:22px}
+.facts span{color:var(--sub);font-size:14px}
+.alt{background:var(--blueSoft)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column}
+.opt h3{margin:8px 0 4px;font-size:19px}
+.opt .tag{display:inline-block;background:var(--blue);color:#fff;font-weight:700;border-radius:6px;padding:0 10px;font-size:15px}
+.opt p{margin:4px 0;font-size:15px}
+.opt ul{margin:6px 0 0;padding-left:1.2em;font-size:14px;color:var(--sub)}
+.meas{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.num{width:28px;height:28px;border-radius:50%;background:var(--amber);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+.list b{display:block}
+.list span{color:var(--sub);font-size:14px}
+.note{background:var(--amberSoft);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:15px}
+.ask{border:2px solid var(--blue);border-radius:12px;padding:16px;margin-top:8px}
+.ask ol{margin:6px 0 0;padding-left:1.3em}
+@media(max-width:760px){.opts{grid-template-columns:minmax(0,1fr)}.meas{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<h1>バリ取りツールのケース案</h1>
+<p class="lead">WORKPRO のバリ取りツール(本体1本と替刃11本)。商品ページから分かった形と大きさを、下の絵にしました。</p>
+<div class="tool">
+<svg viewBox="0 0 900 300" role="img" aria-label="本体と替刃3種の図">
+  <!-- handle, horizontal -->
+  <g transform="translate(40,70)">
+    <rect x="0" y="-11" width="40" height="22" rx="4" fill="var(--black)"/>
+    <rect x="40" y="-9" width="38" height="18" fill="var(--blue)"/>
+    <rect x="78" y="-10" width="250" height="20" rx="2" fill="var(--blue)"/>
+    <g stroke="color-mix(in srgb,#fff 35%,transparent)" stroke-width="1">
+      <path d="M90 -10v20M100 -10v20M110 -10v20M120 -10v20M130 -10v20M140 -10v20M150 -10v20M160 -10v20M170 -10v20M180 -10v20M190 -10v20M200 -10v20M210 -10v20M220 -10v20M230 -10v20M240 -10v20M250 -10v20M260 -10v20M270 -10v20M280 -10v20M290 -10v20M300 -10v20M310 -10v20"/>
+    </g>
+    <rect x="328" y="-11" width="42" height="22" rx="4" fill="var(--black)"/>
+    <!-- blade in handle -->
+    <rect x="370" y="-2.5" width="70" height="5" fill="var(--metal)"/>
+    <path d="M440 -2.5 q22 0 26 -22 l6 0 q-2 30 -32 30z" fill="var(--metal)"/>
+    <!-- dims -->
+    <g stroke="var(--sub)" stroke-width="1" fill="none">
+      <path d="M0 32v18M370 32v18M0 44h370"/>
+      <path d="M0 -20v-24M472 -20v-24M0 -38h472" stroke-dasharray="4 3"/>
+    </g>
+    <text x="185" y="66" text-anchor="middle" font-size="16" fill="var(--ink)" font-weight="700">本体 145mm(写真の寸法)</text>
+    <text x="236" y="-46" text-anchor="middle" font-size="15" fill="var(--sub)">刃を付けた全長は? ── 説明文の「全長165mm」と合わない</text>
+    <text x="20" y="34" font-size="13" fill="var(--sub)" text-anchor="middle"></text>
+  </g>
+  <text x="40" y="168" font-size="15" fill="var(--sub)">太さ:写真では 14mm、説明文では 16mm(端の黒い所が太いと思われます)</text>
+  <!-- blades -->
+  <g transform="translate(40,210)" font-size="15" fill="var(--ink)">
+    <g><rect x="0" y="18" width="150" height="5" fill="var(--metal)"/><path d="M150 18 q26 0 28 -22 l6 0 q-2 30 -34 27z" fill="var(--metal)"/><text x="0" y="60">BS1010 × 5本 / 約46mm</text></g>
+    <g transform="translate(290,0)"><rect x="0" y="18" width="150" height="5" fill="var(--metal)"/><path d="M150 18 q26 0 28 -22 l6 0 q-2 30 -34 27z" fill="var(--metal)"/><text x="0" y="60">BS1018 × 3本 / 約46mm</text></g>
+    <g transform="translate(580,0)"><rect x="0" y="18" width="136" height="5" fill="var(--metal)"/><path d="M136 18 l6 -16 l20 -4 l2 6 l-18 4 l-4 13z" fill="var(--metal)"/><text x="0" y="60">BK3010 × 3本 / 約42mm</text></g>
+  </g>
+</svg>
+<div class="facts">
+  <div><b>本体 1本</b><span>145〜165mm、太さ14〜16mm</span></div>
+  <div><b>替刃 11本</b><span>長さ42〜46mm、先が曲がっている</span></div>
+  <div><b>付属品</b><span>本体の端に替刃を入れるキャップ、替刃ケース1個</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>ケースの案(3つ)</h2>
+<p class="lead" style="margin-bottom:0">目的によって形が大きく変わります。近いものを選んでください。どれでもなければ、そう教えてください。</p>
+<div class="opts">
+  <div class="opt">
+    <svg viewBox="0 0 300 190" aria-label="立てて置くスタンド">
+      <ellipse cx="150" cy="172" rx="120" ry="10" fill="var(--line)"/>
+      <path d="M40 120 L260 120 L250 168 L50 168Z" fill="var(--blue)"/>
+      <path d="M40 120 L260 120 L250 128 L50 128Z" fill="color-mix(in srgb,var(--blue) 60%,#fff)"/>
+      <rect x="64" y="22" width="16" height="100" rx="3" fill="var(--black)"/>
+      <rect x="66" y="30" width="12" height="70" fill="color-mix(in srgb,var(--blue) 75%,#000)"/>
+      <g fill="var(--metal)">
+        <rect x="120" y="80" width="3" height="42"/><rect x="138" y="80" width="3" height="42"/><rect x="156" y="80" width="3" height="42"/><rect x="174" y="80" width="3" height="42"/>
+        <rect x="200" y="84" width="3" height="38"/><rect x="216" y="84" width="3" height="38"/><rect x="232" y="84" width="3" height="38"/>
+        <path d="M121 80 q0 -12 12 -14 v4 q-9 2 -9 10z"/><path d="M139 80 q0 -12 12 -14 v4 q-9 2 -9 10z"/><path d="M157 80 q0 -12 12 -14 v4 q-9 2 -9 10z"/><path d="M175 80 q0 -12 12 -14 v4 q-9 2 -9 10z"/>
+        <path d="M201 84 l6 -10 l3 2 l-6 9z"/><path d="M217 84 l6 -10 l3 2 l-6 9z"/><path d="M233 84 l6 -10 l3 2 l-6 9z"/>
+      </g>
+    </svg>
+    <span class="tag">A</span>
+    <h3>机に置くスタンド</h3>
+    <p>本体を立てて差し、替刃11本を種類ごとに並べて差す台。</p>
+    <ul><li>使う時にすぐ取れる</li><li>刷りやすい(1パーツ)</li></ul>
+  </div>
+  <div class="opt">
+    <svg viewBox="0 0 300 190" aria-label="ふた付きの持ち運びケース">
+      <rect x="20" y="96" width="260" height="70" rx="10" fill="var(--blue)"/>
+      <rect x="32" y="104" width="236" height="52" rx="6" fill="color-mix(in srgb,var(--blue) 70%,#000)"/>
+      <rect x="40" y="112" width="160" height="14" rx="7" fill="var(--black)"/>
+      <rect x="62" y="114" width="110" height="10" fill="color-mix(in srgb,var(--blue) 80%,#fff)"/>
+      <g fill="var(--metal)"><rect x="40" y="136" width="44" height="4"/><rect x="40" y="144" width="44" height="4"/><rect x="96" y="136" width="44" height="4"/><rect x="96" y="144" width="44" height="4"/><rect x="152" y="136" width="44" height="4"/><rect x="152" y="144" width="44" height="4"/></g>
+      <rect x="212" y="112" width="48" height="36" rx="4" fill="var(--black)"/>
+      <path d="M20 96 L40 20 L300 20 L280 96Z" fill="color-mix(in srgb,var(--blue) 55%,#fff)" opacity=".9"/>
+      <rect x="136" y="88" width="28" height="10" rx="3" fill="var(--black)"/>
+    </svg>
+    <span class="tag">B</span>
+    <h3>持ち運び用の箱</h3>
+    <p>ふた付きの箱。本体と替刃の形にくぼみを作り、中で動かないようにする。</p>
+    <ul><li>工具箱やカバンに入れられる</li><li>ふたとちょうつがいが要る(2パーツ以上)</li></ul>
+  </div>
+  <div class="opt">
+    <svg viewBox="0 0 300 190" aria-label="壁掛けホルダー">
+      <rect x="0" y="0" width="300" height="190" fill="color-mix(in srgb,var(--line) 50%,transparent)"/>
+      <rect x="60" y="30" width="180" height="130" rx="8" fill="var(--blue)"/>
+      <circle cx="80" cy="46" r="5" fill="var(--bg)"/><circle cx="220" cy="46" r="5" fill="var(--bg)"/>
+      <rect x="84" y="64" width="132" height="14" rx="4" fill="color-mix(in srgb,var(--blue) 60%,#000)"/>
+      <rect x="92" y="56" width="20" height="16" rx="3" fill="var(--black)"/><rect x="112" y="58" width="90" height="12" fill="color-mix(in srgb,var(--blue) 80%,#fff)"/><rect x="202" y="56" width="16" height="16" rx="3" fill="var(--black)"/>
+      <rect x="84" y="108" width="132" height="12" rx="4" fill="color-mix(in srgb,var(--blue) 60%,#000)"/>
+      <g fill="var(--metal)"><rect x="96" y="90" width="3" height="22"/><rect x="110" y="90" width="3" height="22"/><rect x="124" y="90" width="3" height="22"/><rect x="138" y="90" width="3" height="22"/><rect x="152" y="90" width="3" height="22"/><rect x="166" y="90" width="3" height="22"/><rect x="180" y="90" width="3" height="22"/><rect x="194" y="90" width="3" height="22"/></g>
+    </svg>
+    <span class="tag">C</span>
+    <h3>壁掛け(有孔ボード等)</h3>
+    <p>壁やボードにねじで留め、本体を横に掛け、替刃を下段に差す。</p>
+    <ul><li>机の上が空く</li><li>掛ける場所の情報が要る</li></ul>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>測ってほしい所(ノギスで)</h2>
+<p class="lead" style="margin-bottom:0">商品ページの数字が2通りあるので、ぴったり作るには実物の寸法が要ります。オレンジの番号の所です。</p>
+<div class="meas">
+<svg viewBox="0 0 560 330" aria-label="採寸の場所">
+  <g transform="translate(20,80)">
+    <rect x="0" y="-15" width="48" height="30" rx="5" fill="var(--black)"/>
+    <rect x="48" y="-12" width="330" height="24" rx="2" fill="var(--blue)"/>
+    <rect x="378" y="-15" width="48" height="30" rx="5" fill="var(--black)"/>
+    <rect x="426" y="-3" width="70" height="6" fill="var(--metal)"/>
+    <path d="M496 -3 q22 0 26 -24 l7 0 q-3 33 -33 33z" fill="var(--metal)"/>
+    <g stroke="var(--amber)" stroke-width="2" fill="none">
+      <path d="M0 26v26M426 26v26M0 44h426"/>
+      <path d="M0 -22v-34M529 -30v-26M0 -48h529"/>
+      <path d="M-8 -15h-8M-8 15h-8M-12 -15v30"/>
+      <path d="M200 -12v-0M200 -12v24" stroke-dasharray="3 3"/>
+    </g>
+    <circle cx="213" cy="58" r="13" fill="var(--amber)"/><text x="213" y="63" text-anchor="middle" font-size="15" fill="#fff" font-weight="900">1</text>
+    <circle cx="265" cy="-62" r="13" fill="var(--amber)"/><text x="265" y="-57" text-anchor="middle" font-size="15" fill="#fff" font-weight="900">2</text>
+  </g>
+  <!-- cross sections -->
+  <g transform="translate(80,215)">
+    <circle cx="0" cy="0" r="26" fill="var(--black)"/>
+    <path d="M-26 40h52M-26 34v12M26 34v12" stroke="var(--amber)" stroke-width="2"/>
+    <circle cx="0" cy="62" r="13" fill="var(--amber)"/><text x="0" y="67" text-anchor="middle" font-size="15" fill="#fff" font-weight="900">3</text>
+    <text x="40" y="5" font-size="14" fill="var(--sub)">黒い端(一番太い所)</text>
+  </g>
+  <g transform="translate(300,215)">
+    <circle cx="0" cy="0" r="21" fill="var(--blue)"/>
+    <path d="M-21 40h42M-21 34v12M21 34v12" stroke="var(--amber)" stroke-width="2"/>
+    <circle cx="0" cy="62" r="13" fill="var(--amber)"/><text x="0" y="67" text-anchor="middle" font-size="15" fill="#fff" font-weight="900">4</text>
+    <text x="32" y="5" font-size="14" fill="var(--sub)">青い握り部分</text>
+  </g>
+</svg>
+<ol class="list">
+  <li><span class="num">1</span><div><b>本体の長さ(刃なし)</b><span>黒い端から黒い端まで</span></div></li>
+  <li><span class="num">2</span><div><b>刃を付けた全長</b><span>一番長い刃(BS1010)を付けて</span></div></li>
+  <li><span class="num">3</span><div><b>黒い端の太さ</b><span>一番太い所。ここで穴の大きさが決まります</span></div></li>
+  <li><span class="num">4</span><div><b>青い握りの太さ</b><span>ローレット(ギザギザ)の上から</span></div></li>
+  <li><span class="num">5</span><div><b>替刃の棒の太さ</b><span>まっすぐな所。刃を差す穴の大きさに使います</span></div></li>
+  <li><span class="num">6</span><div><b>付属の替刃ケースの縦・横・高さ</b><span>ケースに一緒に入れたい場合だけ</span></div></li>
+</ol>
+</div>
+<div class="note">ノギスがなければ、定規で 1・2・6 だけでも大丈夫です。太さは商品ページの数字(14〜16mm)を元に、少しゆとりを持たせて作ります。</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>失敗した箱のみぞ(定規でOK)</h2>
+<p class="lead" style="margin-bottom:0">本体のみぞが合わなかったので、みぞの寸法とツールの寸法を比べれば、どれだけ直せばよいかが分かります。</p>
+<div class="meas">
+<svg viewBox="0 0 560 300" aria-label="失敗した箱を上から見た図">
+  <rect x="20" y="40" width="520" height="200" rx="10" fill="var(--blue)"/>
+  <rect x="36" y="56" width="488" height="168" rx="6" fill="color-mix(in srgb,var(--blue) 70%,#000)"/>
+  <rect x="60" y="80" width="440" height="44" rx="22" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+  <g fill="var(--bg)"><circle cx="90" cy="170" r="5"/><circle cx="115" cy="170" r="5"/><circle cx="140" cy="170" r="5"/><circle cx="165" cy="170" r="5"/><circle cx="190" cy="170" r="5"/><circle cx="215" cy="170" r="5"/><circle cx="90" cy="195" r="5"/><circle cx="115" cy="195" r="5"/><circle cx="140" cy="195" r="5"/><circle cx="165" cy="195" r="5"/><circle cx="190" cy="195" r="5"/><circle cx="215" cy="195" r="5"/></g>
+  <g stroke="var(--amber)" stroke-width="2.5" fill="none"><path d="M60 26v40M500 26v40M60 30h440"/><path d="M512 80h16M512 124h16M522 80v44"/></g>
+  <circle cx="280" cy="30" r="13" fill="var(--amber)"/><text x="280" y="35" text-anchor="middle" font-size="15" fill="#fff" font-weight="900">7</text>
+  <circle cx="546" cy="102" r="13" fill="var(--amber)"/><text x="546" y="107" text-anchor="middle" font-size="15" fill="#fff" font-weight="900">8</text>
+  <text x="280" y="270" text-anchor="middle" font-size="15" fill="var(--sub)">失敗した本体(上から見たところ)</text>
+</svg>
+<ol class="list">
+  <li><span class="num">7</span><div><b>みぞの長さ</b><span>端から端まで(一番長い所)</span></div></li>
+  <li><span class="num">8</span><div><b>みぞの幅</b><span>一番広い所</span></div></li>
+  <li><span class="num">1</span><div><b>ツール本体の長さ</b><span>上の図の1と同じ。刃を付けずに</span></div></li>
+  <li><span class="num">3</span><div><b>ツールの一番太い所</b><span>上の図の3と同じ。黒い端</span></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap ask">
+<h2>決めてほしいこと</h2>
+<ol>
+  <li>A・B・C のどれにするか(または別の形)</li>
+  <li>替刃11本も一緒に収めるか、本体だけか</li>
+  <li>付属の替刃ケースも一緒に入れるか</li>
+  <li>上の 1〜6 の寸法(分かる所だけで可)</li>
+</ol>
+</div>
+</section>
