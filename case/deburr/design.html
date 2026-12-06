@@ -1,0 +1,134 @@
+<title>バリ取りケース 設計図</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: shop drawing
+   IDEA a dimensioned drawing sheet for the box, tool overlaid at real scale
+   PICTURE top view with the tool laid in, then cross-section
+   COLOUR white, ink, case blue, amber for dimensions
+   TYPE Zen Kaku Gothic New 900 + 400
+   LAYOUT title, top view full width, section + numbers side by side */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--ink:light-dark(#12151c,#e8ebf2);--sub:light-dark(#555c6b,#a3abbb);--line:light-dark(#d5d9e2,#2b3240);--case:light-dark(#2bb3c9,#2a8fa1);--caseD:light-dark(#1b7f91,#1c6371);--blue:light-dark(#1f4fd1,#6f97ff);--black:light-dark(#22252b,#5a606b);--metal:light-dark(#8a909c,#9aa1ad);--amber:light-dark(#c25e00,#ffae4d);--soft:light-dark(#eef7f9,#13232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+h2{font-size:22px;margin:0 0 8px;font-weight:900}
+.lead{color:var(--sub);margin:0 0 16px;max-width:64ch}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Zen Kaku Gothic New",system-ui,sans-serif}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.alt{background:var(--soft)}
+.ask{border:2px solid var(--case);border-radius:12px;padding:16px}
+.ask ol{margin:6px 0 0;padding-left:1.3em}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<h1>バリ取りケース 設計図(1回目)</h1>
+<p class="lead">商品ページの数字だけで作ります。2通りある数字(長さ145/165mm、太さ14/16mm)の<b>大きい方に合わせて少しゆとり</b>を足すので、どちらが正しくても入ります。形は前に刷ったものと同じ、ふたを横から差し込む箱です。</p>
+<div class="box">
+<svg viewBox="0 0 600 240" aria-label="上から見た図">
+  <!-- scale 3px = 1mm; outer 176 x 50 -->
+  <g transform="translate(36,50)">
+    <rect x="0" y="0" width="528" height="150" rx="9" fill="var(--case)"/>
+    <!-- handle groove 170 x 17.5 at x=3 y=2.4 -->
+    <rect x="9" y="7.2" width="510" height="52.5" rx="26" fill="var(--caseD)"/>
+    <!-- tool inside, 165 long, 16 dia, centered -->
+    <g transform="translate(16.5,33.45)">
+      <rect x="0" y="-24" width="42" height="48" rx="6" fill="var(--black)"/>
+      <rect x="42" y="-21" width="327" height="42" fill="var(--blue)"/>
+      <rect x="369" y="-24" width="42" height="48" rx="6" fill="var(--black)"/>
+      <rect x="411" y="-5" width="70" height="10" fill="var(--metal)"/>
+      <path d="M481 -5 q8 0 9 -12 l4 0 q0 18 -13 22z" fill="var(--metal)"/>
+    </g>
+    <!-- divider then blade room 50 long, and spare room -->
+    <rect x="9" y="64.5" width="150" height="78.3" rx="4" fill="var(--caseD)"/>
+    <rect x="165" y="64.5" width="354" height="78.3" rx="4" fill="var(--caseD)"/>
+    <g fill="var(--metal)">
+      <rect x="24" y="78" width="120" height="5" rx="2"/><rect x="24" y="92" width="120" height="5" rx="2"/><rect x="24" y="106" width="120" height="5" rx="2"/><rect x="24" y="120" width="120" height="5" rx="2"/>
+    </g>
+    <text x="84" y="138" text-anchor="middle" font-size="14" fill="#fff">替刃の部屋</text>
+    <text x="342" y="108" text-anchor="middle" font-size="14" fill="#fff">空き部屋(付属の替刃ケースなど)</text>
+    <!-- dims -->
+    <g stroke="var(--amber)" stroke-width="1.8" fill="none">
+      <path d="M0 -8v-26M528 -8v-26M0 -26h528"/>
+      <path d="M9 160v26M519 160v26M9 178h510"/>
+      <path d="M538 0h18M538 150h18M550 0v150"/>
+    </g>
+    <text x="264" y="-32" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700">外側 176mm(A1 mini の台 180mm に入る)</text>
+    <text x="264" y="200" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700">本体のみぞ 170mm(全長165mm+5mm)</text>
+    <text x="560" y="80" font-size="15" fill="var(--amber)" font-weight="700" transform="rotate(90 560 80)" text-anchor="middle">50mm</text>
+  </g>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap two">
+<div>
+<h2>横から切った図</h2>
+<div class="box" style="background:var(--bg)">
+<svg viewBox="0 0 360 230" aria-label="断面図">
+  <!-- scale 6px=1mm; width 50 -> 300, height 23 -> 138 -->
+  <g transform="translate(30,40)">
+    <!-- lid -->
+    <rect x="8" y="0" width="284" height="14" fill="color-mix(in srgb,var(--case) 55%,#fff)" stroke="var(--caseD)"/>
+    <!-- body walls/floor -->
+    <path d="M0 0 H14.4 V14 H8 V20 H14.4 V126 H0Z" fill="var(--case)"/>
+    <path d="M300 0 H285.6 V14 H292 V20 H285.6 V126 H300Z" fill="var(--case)"/>
+    <rect x="0" y="126" width="300" height="12" fill="var(--case)"/>
+    <!-- divider -->
+    <rect x="119.4" y="20" width="9.6" height="106" fill="var(--case)"/>
+    <!-- cradle under handle -->
+    <path d="M14.4 126 V72 A52.5 52.5 0 0 0 119.4 72 V126Z" fill="var(--case)"/>
+    <!-- handle section 16mm at worst -->
+    <circle cx="66.9" cy="72" r="48" fill="var(--black)"/>
+    <circle cx="66.9" cy="72" r="42" fill="var(--blue)"/>
+    <!-- blade in room -->
+    <rect x="150" y="112" width="110" height="10" rx="3" fill="var(--metal)"/>
+    <g stroke="var(--amber)" stroke-width="1.6" fill="none">
+      <path d="M14.4 160h105M14.4 152v16M119.4 152v16"/>
+      <path d="M-14 20v106M-20 20h12M-20 126h12"/>
+    </g>
+  </g>
+  <text x="97" y="222" text-anchor="middle" font-size="14" fill="var(--amber)" font-weight="700">みぞ幅 17.5mm</text>
+  <text x="8" y="112" font-size="14" fill="var(--amber)" font-weight="700" transform="rotate(-90 8 112)" text-anchor="middle">中の高さ 17.5</text>
+  <text x="250" y="30" font-size="13" fill="var(--sub)" text-anchor="middle">ふた(横から差し込む)</text>
+  <text x="250" y="190" font-size="13" fill="var(--sub)" text-anchor="middle">替刃の部屋</text>
+</svg>
+</div>
+</div>
+<div>
+<h2>寸法のまとめ</h2>
+<table>
+<tr><td>外側(長さ×幅×高さ)</td><td>176×50×24mm</td></tr>
+<tr><td>本体のみぞ 長さ</td><td>170mm</td></tr>
+<tr><td>本体のみぞ 幅・高さ</td><td>17.5mm</td></tr>
+<tr><td>替刃の部屋</td><td>50×26mm</td></tr>
+<tr><td>空き部屋</td><td>118×26mm</td></tr>
+<tr><td>部品の数</td><td>2(箱・ふた)</td></tr>
+</table>
+<p class="lead" style="margin-top:12px">ツールが実際は 145mm・14mm だった場合は、箱の中で少し動きます。そのときは、すき間を埋めるパーツを後から足せます。</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap ask">
+<h2>この形で進めてよいですか</h2>
+<ol>
+  <li>替刃は「部屋にまとめて入れる」でよいか(穴に1本ずつ立てる形にもできます)</li>
+  <li>空き部屋は要るか(要らなければ幅を 30mm に細くできます)</li>
+  <li>色:PLA で刷るか、PETG で刷るか</li>
+</ol>
+</div>
+</section>
