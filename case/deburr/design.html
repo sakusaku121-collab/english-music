@@ -35,37 +35,35 @@ td:last-child{text-align:right;white-space:nowrap;font-weight:700}
 <h1>バリ取りケース 設計図(1回目)</h1>
 <p class="lead">商品ページの数字だけで作ります。2通りある数字(長さ145/165mm、太さ14/16mm)の<b>大きい方に合わせて少しゆとり</b>を足すので、どちらが正しくても入ります。形は前に刷ったものと同じ、ふたを横から差し込む箱です。</p>
 <div class="box">
-<svg viewBox="0 0 600 240" aria-label="上から見た図">
+<svg viewBox="0 0 540 240" aria-label="上から見た図">
   <!-- scale 3px = 1mm; outer 176 x 50 -->
   <g transform="translate(36,50)">
-    <rect x="0" y="0" width="528" height="150" rx="9" fill="var(--case)"/>
+    <rect x="0" y="0" width="468" height="150" rx="9" fill="var(--case)"/>
     <!-- handle groove 170 x 17.5 at x=3 y=2.4 -->
-    <rect x="9" y="7.2" width="510" height="52.5" rx="26" fill="var(--caseD)"/>
+    <rect x="9" y="7.2" width="450" height="52.5" rx="26" fill="var(--caseD)"/>
     <!-- tool inside, 165 long, 16 dia, centered -->
     <g transform="translate(16.5,33.45)">
       <rect x="0" y="-24" width="42" height="48" rx="6" fill="var(--black)"/>
-      <rect x="42" y="-21" width="327" height="42" fill="var(--blue)"/>
-      <rect x="369" y="-24" width="42" height="48" rx="6" fill="var(--black)"/>
-      <rect x="411" y="-24" width="60" height="48" rx="6" fill="none" stroke="var(--black)" stroke-width="2" stroke-dasharray="5 4"/>
-      <text x="441" y="5" text-anchor="middle" font-size="12" fill="#fff">?</text>
+      <rect x="42" y="-21" width="351" height="42" fill="var(--blue)"/>
+      <rect x="393" y="-24" width="42" height="48" rx="6" fill="var(--black)"/>
     </g>
     <!-- divider then blade room 50 long, and spare room -->
     <rect x="9" y="64.5" width="150" height="78.3" rx="4" fill="var(--caseD)"/>
-    <rect x="165" y="64.5" width="354" height="78.3" rx="4" fill="var(--caseD)"/>
+    <rect x="165" y="64.5" width="294" height="78.3" rx="4" fill="var(--caseD)"/>
     <g fill="var(--metal)">
       <rect x="24" y="78" width="120" height="5" rx="2"/><rect x="24" y="92" width="120" height="5" rx="2"/><rect x="24" y="106" width="120" height="5" rx="2"/><rect x="24" y="120" width="120" height="5" rx="2"/>
     </g>
     <text x="84" y="138" text-anchor="middle" font-size="14" fill="#fff">替刃の部屋</text>
-    <text x="342" y="108" text-anchor="middle" font-size="14" fill="#fff">空き部屋(付属の替刃ケースなど)</text>
+    <text x="312" y="108" text-anchor="middle" font-size="14" fill="#fff">空き部屋(付属の替刃ケースなど)</text>
     <!-- dims -->
     <g stroke="var(--amber)" stroke-width="1.8" fill="none">
-      <path d="M0 -8v-26M528 -8v-26M0 -26h528"/>
-      <path d="M9 160v26M519 160v26M9 178h510"/>
-      <path d="M538 0h18M538 150h18M550 0v150"/>
+      <path d="M0 -8v-26M468 -8v-26M0 -26h468"/>
+      <path d="M9 160v26M459 160v26M9 178h450"/>
+      <path d="M478 0h18M478 150h18M490 0v150"/>
     </g>
-    <text x="264" y="-32" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700">外側 176mm(A1 mini の台 180mm に入る)</text>
-    <text x="264" y="200" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700">本体のみぞ 170mm(刃なしで最大165mm+5mm)</text>
-    <text x="560" y="80" font-size="15" fill="var(--amber)" font-weight="700" transform="rotate(90 560 80)" text-anchor="middle">50mm</text>
+    <text x="234" y="-32" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700">外側 156mm</text>
+    <text x="234" y="200" text-anchor="middle" font-size="15" fill="var(--amber)" font-weight="700">本体のみぞ 150mm(本体145mm+5mm)</text>
+    <text x="500" y="80" font-size="15" fill="var(--amber)" font-weight="700" transform="rotate(90 500 80)" text-anchor="middle">50mm</text>
   </g>
 </svg>
 </div>
@@ -110,14 +108,14 @@ td:last-child{text-align:right;white-space:nowrap;font-weight:700}
 <div>
 <h2>寸法のまとめ</h2>
 <table>
-<tr><td>外側(長さ×幅×高さ)</td><td>176×50×24mm</td></tr>
-<tr><td>本体のみぞ 長さ</td><td>170mm</td></tr>
+<tr><td>外側(長さ×幅×高さ)</td><td>156×50×24mm</td></tr>
+<tr><td>本体のみぞ 長さ</td><td>150mm</td></tr>
 <tr><td>本体のみぞ 幅・高さ</td><td>17.5mm</td></tr>
 <tr><td>替刃の部屋</td><td>50×26mm</td></tr>
-<tr><td>空き部屋</td><td>118×26mm</td></tr>
+<tr><td>空き部屋</td><td>98×26mm</td></tr>
 <tr><td>部品の数</td><td>2(箱・ふた)</td></tr>
 </table>
-<p class="lead" style="margin-top:12px">刃は外して入れるので、みぞは本体だけの長さで作ります。点線の所は、本体が 145mm なら空きになり、165mm ならちょうど埋まる所です。どちらかが定規で分かれば、みぞをぴったりにできます。</p>
+<p class="lead" style="margin-top:12px">刃を外した本体は、商品写真のとおり 145mm。みぞは前後に 2.5mm ずつゆとりを取って 150mm にしました。幅は今回はそのまま(17.5mm)です。</p>
 </div>
 </div>
 </section>
