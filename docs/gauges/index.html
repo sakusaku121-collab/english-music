@@ -5,7 +5,7 @@
 /* 工具カタログの見開き。黒い本体に白い刻印、差し色はオレンジ1色。どの図も同じ線の太さと寸法線の描き方 */
 :root{
   --bg:#121416; --panel:#1a1d20; --panel2:#202428; --fg:#eceef0; --muted:#98a0a8; --line:#33383d;
-  --body:#2a2e33; --edge:#4a5057; --mark:#f4f4f2; --accent:#ff7a2f; --accent-dim:#5a2f17; --gray18:#7b7d7f;
+  --body:#2a2e33; --edge:#4a5057; --mark:#f4f4f2; --accent:#3d8bff; --accent-dim:#16325c; --gray18:#7b7d7f;
   --sans:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
@@ -52,7 +52,7 @@ a{color:var(--accent)}
   <section class="rule" aria-label="4点に共通する決まり">
     <div><b>本体</b><span>マットな黒(PLA)。角はすべて 1mm の面取りで、光が縁に細く入る</span></div>
     <div><b>刻印</b><span>数字と目盛りは白。最後の数層だけ白いフィラメントに替えて刷る(一時停止で入れ替え。2本掛けのスプールホルダーが生きる)</span></div>
-    <div><b>差し色</b><span>オレンジは「よく使う所」の1か所だけ(段差ゲージの 10mm、ネジの M3・M4 など)</span></div>
+    <div><b>差し色</b><span>青は「よく使う所」の1か所だけ(段差ゲージの 10mm、ネジの M3・M4 など)。手持ちは黒・白・青の3色。青い所だけ白い数字より 0.4mm 高くして、2回目の一時停止で青に替える(高さで分ければ AMS なしで3色)</span></div>
     <div><b>文字</b><span>数字は等幅の太字。単位は書かず、mm で統一</span></div>
   </section>
 
@@ -198,7 +198,7 @@ a{color:var(--accent)}
     <div class="side">
       <h2>次の進め方</h2>
       <ul>
-        <li>この見た目の方向でよいか決める(黒 × 白の刻印 × オレンジ1か所)</li>
+        <li>この見た目の方向でよいか決める(黒 × 白の刻印 × 青1か所)</li>
         <li>01 の段差ゲージから、寸法を詰めた図 → STL の順で作る。刷る前に、データの確認(形が閉じているか・一番下の層)をしてから渡す</li>
         <li>白い刻印は「一時停止」で入れ替える。やり方は、刷るときに画面ごとに説明する</li>
       </ul>
